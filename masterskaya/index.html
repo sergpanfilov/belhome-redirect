@@ -1,0 +1,578 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Мастерская идей</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"><style>* { margin: 0 }
+html, body { height: 100%; background: #10181E; overflow: hidden }
+body { font: 32px/1.2 sans-serif }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0 }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; visibility: hidden }
+#stage > section.on { visibility: visible }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, x-icon, x-connector { display: block }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; padding: 10px; font: 15px/1 Inter, Arial, sans-serif; opacity: .0; transition: opacity .25s }
+body:hover #nav, #nav.show { opacity: 1 }
+#nav button { font: inherit; color: #F1EEE6; background: #1B2730; border: 1px solid #55616B; padding: 9px 16px; cursor: pointer }
+#nav span { color: #A9B6BF; padding: 10px 6px; min-width: 64px; text-align: center }
+@media print {
+  @page { size: 1920px 1080px; margin: 0 }
+  html, body { height: auto; overflow: visible; background: none }
+  #stage { position: static; transform: none !important; width: auto; height: auto }
+  #stage > section { position: relative; visibility: visible; page-break-after: always; break-after: page }
+  #nav { display: none }
+}
+section { padding:128px 128px 160px; background:#F5F2EA; color:#1B2730; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+h2 { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:68px; font-weight:500; line-height:1.12; margin:0; color:#1B2730; }
+h3 { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:40px; font-weight:500; line-height:1.15; margin:0; color:#1B2730; }
+.eyebrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; color:#C63D22; margin:0 0 16px; }
+.lead { font-size:32px; line-height:1.4; color:#55616B; margin:20px 0 0; width:1400px; }
+.txt { font-size:28px; line-height:1.4; color:#55616B; margin:0; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#1B2730; margin:0; }
+.label { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; color:#55616B; margin:0 0 12px; }
+.spacer { flex:1; }
+.rule { position:absolute; left:128px; top:968px; width:1664px; height:2px; background:#C9C2B2; }
+.foot-l { position:absolute; left:128px; bottom:64px; width:800px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#55616B; margin:0; }
+.foot-r { position:absolute; right:128px; bottom:64px; width:400px; text-align:right; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#55616B; margin:0; }
+.tag { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:1px; color:#FFF8F2; background:#C63D22; padding:4px 14px; margin:0; white-space:nowrap; }
+
+.dark { background:#1B2730; color:#F1EEE6; justify-content:center; }
+.dark .rule { background:#3A4852; }
+.dark .foot-l { color:#A9B6BF; }
+.dark .foot-r { color:#A9B6BF; }
+.thesis { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:132px; font-weight:500; line-height:1.08; letter-spacing:1px; color:#F1EEE6; margin:0; width:1560px; }
+.thesis-kicker { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:28px; letter-spacing:2px; color:#FF8A66; margin:0 0 36px; }
+.thesis-sub { font-size:34px; line-height:1.4; color:#A9B6BF; margin:44px 0 0; width:1200px; }
+.cover-h { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:150px; font-weight:500; line-height:1.04; color:#F1EEE6; margin:0; width:1100px; }
+
+.host { position:relative; }
+.node { position:absolute; box-sizing:border-box; background:#FCFBF7; border:2px solid #1B2730; padding:18px 22px; }
+.node .nt { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:500; letter-spacing:1px; color:#1B2730; margin:0 0 8px; }
+.node .nd { font-size:28px; line-height:1.3; color:#3F4B55; margin:0; }
+.node-acc { border:3px solid #C63D22; }
+.wire { color:#1B2730; border-width:2px; }
+.wire-acc { color:#C63D22; border-width:3px; border-style:dashed; }
+.note-acc { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:500; letter-spacing:1px; color:#C63D22; margin:0; text-align:center; white-space:nowrap; }
+
+.row3 { display:flex; gap:32px; }
+.cell { flex:1; border-top:3px solid #1B2730; padding:18px 0 0; box-sizing:border-box; }
+.cell .ct { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:38px; font-weight:500; line-height:1.15; color:#1B2730; margin:0 0 8px; }
+.cell .cd { font-size:28px; line-height:1.4; color:#3F4B55; margin:0; }
+.cell-acc { border-top:3px solid #C63D22; }
+.cell .big { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:104px; font-weight:500; line-height:1; color:#1B2730; margin:0 0 14px; white-space:nowrap; }
+
+.two { display:flex; gap:64px; margin-top:40px; }
+.col { flex:1; display:flex; flex-direction:column; }
+
+.win { position:absolute; box-sizing:border-box; border:3px solid #1B2730; background:#FCFBF7; }
+.wbar { position:absolute; box-sizing:border-box; border-bottom:2px solid #1B2730; background:#EAE5D8; padding:12px 20px; }
+.wside { position:absolute; box-sizing:border-box; border-right:2px solid #1B2730; padding:22px 22px; }
+.wside .mono { margin:0 0 12px; color:#55616B; }
+.bub { position:absolute; box-sizing:border-box; background:#EAE5D8; padding:14px 20px; }
+.bub .bt { font-size:25px; line-height:1.35; color:#1B2730; margin:0; }
+.bub-me { background:#1B2730; }
+.bub-me .bt { color:#F1EEE6; }
+.inp { position:absolute; box-sizing:border-box; border:4px solid #C63D22; background:#FCFBF7; padding:14px 20px; }
+.inp .mono { font-size:28px; }
+
+.tbl { font-size:30px; color:#1B2730; margin-top:44px; border-collapse:collapse; width:100%; border:0; }
+.tbl th { text-align:left; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:1px; color:#55616B; padding:14px 20px; border:0; border-bottom:3px solid #1B2730; background:none; }
+.tbl td { padding:24px 20px; border:0; border-bottom:2px solid #C9C2B2; background:none; }
+.tbl .k { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:40px; font-weight:500; }
+.tbl .hot { font-weight:600; }
+.tbl .hot-h { color:#C63D22; border-bottom:4px solid #C63D22; }
+.tbl .tight td { padding:16px 20px; }
+.tbl .total { color:#C63D22; font-weight:600; }
+.tbl .sumrow td { border-bottom:0; border-top:3px solid #1B2730; font-weight:600; }
+.tbl .barc { height:16px; background:#1B2730; }
+.tbl .num { text-align:right; font-family:'JetBrains Mono', 'Courier New', monospace; }
+.tbl .sum { font-weight:600; background:#EAE5D8; }
+
+.phrase { box-sizing:border-box; border:4px solid #C63D22; background:#FCFBF7; padding:22px 28px; }
+.phrase .mono { font-size:36px; }
+.habit { flex:1; display:flex; flex-direction:column; }
+.habit .hn { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:44px; font-weight:500; color:#1B2730; margin:0 0 20px; }
+.habit .hl { font-size:28px; line-height:1.45; color:#55616B; margin:26px 0 0; padding-left:30px; }
+
+.blk { position:absolute; box-sizing:border-box; border:2px solid #1B2730; background:#FCFBF7; padding:16px 22px; }
+.blk .bn { font-size:28px; font-weight:600; color:#1B2730; margin:0; }
+.blk-ghost { position:absolute; box-sizing:border-box; border:2px dashed #C9C2B2; padding:18px 22px; }
+.bar-acc { position:absolute; background:#C63D22; }
+.abs { position:absolute; margin:0; }
+
+.flow { display:flex; align-items:stretch; margin-top:52px; }
+.step { flex:1; box-sizing:border-box; border:2px solid #1B2730; background:#FCFBF7; padding:24px 22px 28px; }
+.step-acc { border:3px solid #C63D22; }
+.step .n { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:500; color:#55616B; margin:0 0 18px; }
+.step .st { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:44px; font-weight:500; line-height:1.1; color:#1B2730; margin:0 0 12px; }
+.step .sd { font-size:28px; line-height:1.3; color:#3F4B55; margin:0; }
+.step .chk { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#C63D22; margin:16px 0 0; }
+.step .chk2 { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#55616B; margin:16px 0 0; }
+.ghost-t { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#55616B; margin:0; }
+.card-t { font-size:26px; line-height:1.3; color:#1B2730; margin:8px 0 0; }
+.steps-d { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:28px; line-height:1.6; color:#A9B6BF; margin:0; }
+.btn { position:absolute; box-sizing:border-box; border:2px solid #1B2730; background:#FCFBF7; padding:10px 0; text-align:center; }
+.btn p { font-size:28px; font-weight:600; color:#1B2730; margin:0; }
+.arr { align-self:center; color:#1B2730; border-width:2px; margin:0 6px; }
+.banner { border-left:6px solid #1B2730; padding:6px 0 6px 28px; margin-top:44px; box-sizing:border-box; }
+.banner .bt { font-size:32px; line-height:1.4; color:#1B2730; margin:0; width:1500px; }
+
+.draw { display:flex; gap:60px; margin-top:36px; }
+.dl { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#1B2730; margin:0; white-space:nowrap; }
+.dl-acc { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; color:#C63D22; margin:0; white-space:nowrap; }
+.dl-v { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#1B2730; margin:0; white-space:nowrap; writing-mode:vertical-rl; transform:rotate(180deg); }
+.dl-v-acc { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; color:#C63D22; margin:0; white-space:nowrap; writing-mode:vertical-rl; transform:rotate(180deg); }
+.co { position:absolute; box-sizing:border-box; width:38px; height:38px; border:2px solid #1B2730; border-radius:19px; background:#F5F2EA; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:34px; text-align:center; color:#1B2730; margin:0; }
+.side { flex:1; display:flex; flex-direction:column; }
+.spec { font-size:26px; color:#1B2730; border-collapse:collapse; width:100%; border:0; }
+.spec th { text-align:left; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; color:#55616B; padding:10px 14px; }
+.spec td { padding:10px 14px; border:0; border-bottom:1.5px solid #C9C2B2; background:none; }
+.tight2 td { padding:4px 14px; font-size:25px; }
+.spec .p { font-family:'JetBrains Mono', 'Courier New', monospace; }
+.does { font-size:27px; line-height:1.42; color:#55616B; margin:8px 0 0; padding-left:30px; }
+.calc { box-sizing:border-box; border:2px solid #1B2730; background:#FCFBF7; padding:16px 22px; margin-top:22px; }
+.calc .mono { font-size:26px; line-height:1.5; }
+.alt { background:#EAE5D8; }
+</style></head><body><div id="stage"><section id="cover" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<div style="position:absolute; left:1100px; top:120px; width:720px; height:820px"><svg data-alt="decorative" style="position:absolute; left:0; top:0" width="720" height="820" viewBox="0 0 720 820"><path d="M 60 0 L 60 820" stroke="#2C3A45" stroke-width="1"/><path d="M 140 0 L 140 820" stroke="#2C3A45" stroke-width="1"/><path d="M 220 0 L 220 820" stroke="#2C3A45" stroke-width="1"/><path d="M 300 0 L 300 820" stroke="#2C3A45" stroke-width="1"/><path d="M 380 0 L 380 820" stroke="#2C3A45" stroke-width="1"/><path d="M 460 0 L 460 820" stroke="#2C3A45" stroke-width="1"/><path d="M 540 0 L 540 820" stroke="#2C3A45" stroke-width="1"/><path d="M 620 0 L 620 820" stroke="#2C3A45" stroke-width="1"/><path d="M 700 0 L 700 820" stroke="#2C3A45" stroke-width="1"/><path d="M 0 40 L 720 40" stroke="#2C3A45" stroke-width="1"/><path d="M 0 116 L 720 116" stroke="#2C3A45" stroke-width="1"/><path d="M 0 192 L 720 192" stroke="#2C3A45" stroke-width="1"/><path d="M 0 268 L 720 268" stroke="#2C3A45" stroke-width="1"/><path d="M 0 344 L 720 344" stroke="#2C3A45" stroke-width="1"/><path d="M 0 420 L 720 420" stroke="#2C3A45" stroke-width="1"/><path d="M 0 496 L 720 496" stroke="#2C3A45" stroke-width="1"/><path d="M 0 572 L 720 572" stroke="#2C3A45" stroke-width="1"/><path d="M 0 648 L 720 648" stroke="#2C3A45" stroke-width="1"/><path d="M 0 724 L 720 724" stroke="#2C3A45" stroke-width="1"/><path d="M 0 800 L 720 800" stroke="#2C3A45" stroke-width="1"/><rect x="100" y="120" width="520" height="360" fill="none" stroke="#F1EEE6" stroke-width="10"/><path d="M 320 120 L 320 300 M 100 300 L 240 300 M 300 300 L 480 300 M 480 300 L 480 360 M 480 430 L 480 480" stroke="#F1EEE6" stroke-width="5" fill="none"/><path d="M 320 230 A 70 70 0 0 1 390 300 M 240 300 A 60 60 0 0 0 300 360" stroke="#FF8A66" stroke-width="2" fill="none"/><path d="M 100 70 L 620 70 M 100 58 L 100 82 M 620 58 L 620 82 M 320 58 L 320 82" stroke="#FF8A66" stroke-width="2" fill="none"/><path d="M 210 560 L 248 614 L 230 614 L 269 675 L 242 675 L 286 747 L 221 747 L 221 776 L 199 776 L 199 747 L 134 747 L 178 675 L 151 675 L 190 614 L 172 614 L 210 560 Z" fill="none" stroke="#F1EEE6" stroke-width="3" stroke-linejoin="round"/><path d="M 210 572 L 237 620 L 224 620 L 253 674 L 233 674 L 264 738 L 218 738 L 218 764 L 202 764 L 202 738 L 156 738 L 187 674 L 167 674 L 196 620 L 183 620 L 210 572 Z" fill="none" stroke="#FF8A66" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/><rect x="400" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="593" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="728" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="620" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="454" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="701" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="454" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="620" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="701" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="593" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="562" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="728" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="562" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/></svg></div>
+<p class="thesis-kicker">ДЛЯ НАТАЛЬИ · ОТ СЕРЖА</p>
+<h1 class="cover-h">От ролика до готовой вещи</h1>
+<p class="thesis-sub" style="width:900px">Как затее не потеряться по дороге: сад, планировка, вязание, декор.</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 01 / 22</p>
+</section>
+<section id="loop" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ЗНАКОМЫЙ КРУГ</p>
+<h2>В чате каждая попытка начинается с чистого листа</h2>
+<div class="host" style="width:1664px; height:310px; margin-top:44px">
+<!-- A 0,0,344,150  B 440,0,344,150  C 880,0,344,150  D 1320,0,344,150 -->
+<div class="node" style="left:0; top:0; width:344px; height:150px"><p class="nt">1 · ИДЕЯ</p><p class="nd">Увидела в ролике, хочу так же</p></div>
+<div class="node" style="left:440px; top:0; width:344px; height:150px"><p class="nt">2 · ОБЪЯСНЕНИЕ</p><p class="nd">Всё с самого начала</p></div>
+<div class="node" style="left:880px; top:0; width:344px; height:150px"><p class="nt">3 · КУСОК</p><p class="nd">Файл, схема или совет</p></div>
+<div class="node" style="left:1320px; top:0; width:344px; height:150px"><p class="nt">4 · НЕ ТО</p><p class="nd">Не открылось, вышло иначе</p></div>
+<x-connector class="wire" x1="344" y1="75" x2="440" y2="75"></x-connector>
+<x-connector class="wire" x1="784" y1="75" x2="880" y2="75"></x-connector>
+<x-connector class="wire" x1="1224" y1="75" x2="1320" y2="75"></x-connector>
+<x-connector class="wire-acc" x1="1492" y1="150" x2="1492" y2="240" head="none"></x-connector>
+<x-connector class="wire-acc" x1="1492" y1="240" x2="172" y2="240" head="none"></x-connector>
+<x-connector class="wire-acc" x1="172" y1="240" x2="172" y2="150"></x-connector>
+<p class="note-acc" style="left:432px; top:262px; width:800px">НОВЫЙ ЧАТ — И ВСЁ СНАЧАЛА</p>
+</div>
+<div class="row3" style="margin-top:40px">
+<div class="cell"><p class="ct">Способ забыт</p><p class="cd">Что сработало в прошлый раз, нигде не записано.</p></div>
+<div class="cell"><p class="ct">Файлы разбросаны</p><p class="cd">Часть в переписке, часть в загрузках.</p></div>
+<div class="cell"><p class="ct">Проверка на тебе</p><p class="cd">Скачать, открыть, понять, что не так.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Каждый круг — это ещё один вечер и ещё одна часть дневного лимита Claude.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 02 / 22</p>
+</section>
+<section id="q1" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<p class="thesis-kicker">ВОПРОС</p>
+<p class="thesis">А если бы вторая попытка начиналась там, где закончилась первая?</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 03 / 22</p>
+</section>
+<section id="window" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ЧТО ТЫ ВИДИШЬ</p>
+<h2>Одно окно и одна строка</h2>
+<div class="two">
+<div class="host" style="width:1000px; height:560px">
+<div class="win" style="left:0; top:0; width:1000px; height:560px">
+<div class="wbar" style="left:0; top:0; width:994px; height:56px"><p class="mono">Мастерская — сервер ftm</p></div>
+<div class="wside" style="left:0; top:56px; width:290px; height:498px"><p class="mono">ПРОЕКТЫ</p><p class="mono">Ёлочка</p><p class="mono">Сад</p><p class="mono">Квартира</p><p class="mono">Узоры</p></div>
+<div class="bub bub-me" style="left:560px; top:86px; width:400px"><p class="bt">Продолжаем ёлочку</p></div>
+<div class="bub" style="left:320px; top:176px; width:560px"><p class="bt">Открыл паспорт и журнал. Чертёж готов, остановились на схеме подсветки. Показываю её.</p></div>
+<div class="inp" style="left:320px; top:444px; width:646px; height:76px"><p class="mono">Новый проект: …</p></div>
+<p class="tag abs" style="left:320px; top:398px">СЮДА ТЫ ПИШЕШЬ</p>
+</div>
+</div>
+<div class="col">
+<div class="cell"><p class="ct">Одно окно</p><p class="cd">Слева папки проектов, справа разговор. Чертежи открываются тут же.</p></div>
+<div class="spacer"></div>
+<div class="cell"><p class="ct">Одна строка</p><p class="cd">Пишешь обычными словами, как в чате. Фото можно приложить к сообщению.</p></div>
+<div class="spacer"></div>
+<div class="cell"><p class="ct">Остальное — под капотом</p><p class="cd">Сервер, архив версий и копии работают сами.</p></div>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 04 / 22</p>
+</section>
+<section id="hood" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПОД КАПОТОМ</p>
+<h2>Четыре названия, которые не нужно учить</h2>
+<table class="tbl">
+<tr><th style="width:22%">ЧТО</th><th style="width:44%">ЗАЧЕМ</th><th class="hot-h" style="width:34%">ЧТО НУЖНО ОТ ТЕБЯ</th></tr>
+<tr><td class="k">Сервер ftm</td><td>Наш домашний компьютер: хранит проекты и делает расчёты. Включён всегда.</td><td class="hot">Ничего</td></tr>
+<tr><td class="k">VS Code</td><td>Окно, в которое ты пишешь.</td><td class="hot">Открыть</td></tr>
+<tr><td class="k">Claude Code</td><td>Тот же Claude, но с папкой проекта: делает работу и сам проверяет результат.</td><td class="hot">Сказать, что хочешь получить</td></tr>
+<tr><td class="k">GitHub</td><td>Архив: хранит каждую версию проекта.</td><td class="hot">Ничего</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Как в машине: ты ведёшь, а не разбираешь двигатель. Все четыре я уже настроил.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 05 / 22</p>
+</section>
+<section id="habits" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ЧТО МЕНЯЕТСЯ ДЛЯ ТЕБЯ</p>
+<h2>Две привычки вместо четырёх программ</h2>
+<div class="two" style="margin-top:52px">
+<div class="habit"><p class="hn">1 · Начинать так</p><div class="phrase"><p class="mono">Новый проект: …</p></div>
+<ul class="hl"><li>Claude заведёт папку и паспорт проекта</li><li>спросит цель и что считать готовым</li><li>проверит, получится ли, и предложит шаги</li></ul></div>
+<div class="habit"><p class="hn">2 · Возвращаться так</p><div class="phrase"><p class="mono">Продолжаем ёлочку</p></div>
+<ul class="hl"><li>Claude прочтёт паспорт и журнал</li><li>скажет, на чём остановились</li><li>продолжит с того же шага</li></ul></div>
+</div>
+<div class="spacer"></div>
+<div class="row3">
+<div class="cell"><p class="ct">Вышло не то</p><p class="cd">Скажи обычными словами, что не так. Claude поправит и запишет в журнал.</p></div>
+<div class="cell"><p class="ct">Кончился дневной лимит</p><p class="cd">Продолжишь завтра с того же места: всё записано в проекте.</p></div>
+<div class="cell"><p class="ct">Быстрый вопрос</p><p class="cd">Его по-прежнему удобнее задать в чате. Мастерская — для затей на несколько вечеров.</p></div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 06 / 22</p>
+</section>
+<section id="t1" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<p class="thesis-kicker">ТЕЗИС</p>
+<p class="thesis">Не начинать с&nbsp;нуля&nbsp;— в&nbsp;этом вся система</p>
+<p class="thesis-sub">Немного порядка на старте, и каждая следующая задача опирается на сделанное.</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 07 / 22</p>
+</section>
+<section id="rig" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПОЧЕМУ РЕЗУЛЬТАТ ДРУГОЙ</p>
+<h2>Claude получает задачу вместе с оснасткой</h2>
+<div class="host" style="width:1664px; height:520px; margin-top:36px">
+<p class="label abs" style="left:0; top:0">ЧАТ ПОЛУЧАЕТ</p>
+<div class="blk" style="left:0; top:44px; width:560px; height:70px"><p class="bn">Твой текст</p></div>
+<div class="blk-ghost" style="left:0; top:126px; width:560px; height:70px"><p class="ghost-t">пусто</p></div>
+<div class="blk-ghost" style="left:0; top:208px; width:560px; height:70px"><p class="ghost-t">пусто</p></div>
+<div class="blk-ghost" style="left:0; top:290px; width:560px; height:70px"><p class="ghost-t">пусто</p></div>
+<div class="blk-ghost" style="left:0; top:372px; width:560px; height:70px"><p class="ghost-t">пусто</p></div>
+<div class="blk-ghost" style="left:0; top:454px; width:560px; height:66px"><p class="ghost-t">пусто</p></div>
+<p class="label abs" style="left:760px; top:0">МАСТЕРСКАЯ ПОЛУЧАЕТ</p>
+<div class="blk" style="left:760px; top:44px; width:700px; height:70px"><p class="bn">Твой текст</p></div>
+<div class="blk" style="left:760px; top:126px; width:700px; height:70px"><p class="bn">Паспорт: цель и найденный способ</p></div>
+<div class="blk" style="left:760px; top:208px; width:700px; height:70px"><p class="bn">Журнал: на чём остановились</p></div>
+<div class="blk" style="left:760px; top:290px; width:700px; height:70px"><p class="bn">Чертежи, файлы и прошлые версии</p></div>
+<div class="blk" style="left:760px; top:372px; width:700px; height:70px"><p class="bn">Правила: как вести проект</p></div>
+<div class="blk" style="left:760px; top:454px; width:700px; height:66px"><p class="bn">Программы сервера: 3D, чертежи, расчёты</p></div>
+<div class="bar-acc" style="left:1484px; top:126px; width:8px; height:394px"></div>
+<p class="tag abs" style="left:1508px; top:304px">ОСНАСТКА</p>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Как выкройка: кроят по лекалу, а не на глаз. Вторая попытка не повторяет ошибок первой.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 08 / 22</p>
+</section>
+<section id="store" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">КАК ХРАНЯТСЯ ПРОЕКТЫ</p>
+<h2>У каждого проекта своя папка — и свой Claude в теме</h2>
+<div class="host" style="width:1664px; height:450px; margin-top:36px">
+<!-- F1 0,44,480,88  I 620,44,440,406  K1 1170,44,494,196  K2 1170,254,494,196 -->
+<p class="label abs" style="left:0; top:0">ТВОИ ПАПКИ НА СЕРВЕРЕ FTM</p>
+<div class="blk" style="left:0; top:44px; width:480px; height:88px; padding:24px 22px; border:4px solid #C63D22"><p class="bn">Ёлочка</p></div><div class="blk" style="left:0; top:150px; width:480px; height:88px; padding:24px 22px"><p class="bn">Сад</p></div><div class="blk" style="left:0; top:256px; width:480px; height:88px; padding:24px 22px"><p class="bn">Квартира</p></div><div class="blk" style="left:0; top:362px; width:480px; height:88px; padding:24px 22px"><p class="bn">Узоры</p></div>
+<p class="label abs" style="left:620px; top:0">ВНУТРИ КАЖДОЙ ПАПКИ</p>
+<div class="blk" style="left:620px; top:44px; width:440px; height:88px; padding:24px 22px"><p class="bn">Паспорт: цель и способ</p></div><div class="blk" style="left:620px; top:150px; width:440px; height:88px; padding:24px 22px"><p class="bn">Журнал: что сделано</p></div><div class="blk" style="left:620px; top:256px; width:440px; height:88px; padding:24px 22px"><p class="bn">Чертежи и файлы</p></div><div class="blk" style="left:620px; top:362px; width:440px; height:88px; padding:24px 22px"><p class="bn">Прошлые версии</p></div>
+<div class="bar-acc" style="left:596px; top:44px; width:6px; height:406px; background:#1B2730"></div>
+<div class="bar-acc" style="left:1078px; top:44px; width:6px; height:406px; background:#1B2730"></div>
+<p class="label abs" style="left:1170px; top:0">CLAUDE ЧИТАЕТ И ЗНАЕТ</p>
+<div class="blk" style="left:1170px; top:44px; width:494px; height:196px; padding:16px 22px; border:4px solid #C63D22"><p class="mono" style="font-weight:500; letter-spacing:1px; color:#C63D22">В ПАПКЕ «ЁЛОЧКА»</p><p class="card-t">Цель: 60 см, тёплая подсветка</p><p class="card-t" style="margin-top:2px">Сделано: чертёж, спецификация</p><p class="card-t" style="margin-top:2px">Дальше: схема подсветки</p></div>
+<div class="blk" style="left:1170px; top:254px; width:494px; height:196px; padding:16px 22px; border:2px solid #1B2730"><p class="mono" style="font-weight:500; letter-spacing:1px; color:#55616B">В ПАПКЕ «САД»</p><p class="card-t">Цель: цветник у террасы</p><p class="card-t" style="margin-top:2px">Сделано: генплан, ведомость</p><p class="card-t" style="margin-top:2px">Дальше: бюджет посадки</p></div>
+<x-connector class="wire" x1="480" y1="88" x2="596" y2="88" style="color:#C63D22; border-width:3px"></x-connector>
+<x-connector class="wire" x1="1084" y1="142" x2="1170" y2="142" style="color:#C63D22; border-width:3px"></x-connector>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Открыла папку — Claude сначала читает всё, что в ней лежит, и только потом отвечает. В соседней папке другой проект и другая память.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 09 / 22</p>
+</section>
+<section id="cycle" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПУТЬ ОДНОЙ ЗАТЕИ</p>
+<h2>Чертёж — второй шаг из шести</h2>
+<div class="flow">
+<div class="step"><p class="n">01</p><p class="st">Замысел</p><p class="sd">Цель и что считать готовым</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><p class="n">02</p><p class="st">Чертёж</p><p class="sd">План, схема или 3D-модель</p><p class="chk2">РОЛИК КОНЧАЕТСЯ ЗДЕСЬ</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><p class="n">03</p><p class="st">Подбор</p><p class="sd">Материалы и предложения магазинов</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><p class="n">04</p><p class="st">Бюджет</p><p class="sd">Смета с запасом, дешевле и надёжнее</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><p class="n">05</p><p class="st">Монтаж</p><p class="sd">Шаг за шагом, с проверкой по фото</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><p class="n">06</p><p class="st">Запись</p><p class="sd">Что сработало — в паспорт проекта</p></div>
+</div>
+<div class="host" style="width:1664px; height:84px; margin-top:18px">
+<div class="bar-acc" style="left:567px; top:0; width:813px; height:6px"></div>
+<div class="bar-acc" style="left:567px; top:0; width:6px; height:22px"></div>
+<div class="bar-acc" style="left:1374px; top:0; width:6px; height:22px"></div>
+<p class="tag abs" style="left:780px; top:30px">ЭТО И ДОВОДИТ ДО ГОТОВОЙ ВЕЩИ</p>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Чертёж сам ничего не купит и не соберёт. Дальше идут три шага: что купить, сколько это стоит и как собрать.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 10 / 22</p>
+</section>
+<section id="q2" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<p class="thesis-kicker">ВОПРОС</p>
+<p class="thesis">Как это выглядит на твоих проектах?</p>
+<p class="thesis-sub">Четыре примера: сад, квартира, вязание, декор. Числа в них условные.</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 11 / 22</p>
+</section>
+<section id="garden" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПРИМЕР 1 · САД</p>
+<h2>Генплан участка в масштабе</h2>
+<div class="draw">
+<div class="host" style="width:900px; height:612px"><svg aria-label="Генплан участка 40 на 26 метров: дом, терраса, цветник, пруд, дорожка, деревья; размерные линии, стрелка севера и масштабная линейка" style="position:absolute; left:0; top:0" width="900" height="612" viewBox="0 0 900 612"><defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 L 0 12" stroke="#1B2730" stroke-width="2"/></pattern><pattern id="pave" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 0 0 L 26 0 M 0 0 L 0 26" stroke="#1B2730" stroke-width="1"/></pattern><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#C63D22"/><circle cx="11" cy="11" r="1.8" fill="#C63D22"/></pattern><pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M 0 0 L 0 9" stroke="#1B2730" stroke-width="1.2"/></pattern></defs><rect x="70" y="50" width="800" height="520" fill="#FCFBF7" stroke="#1B2730" stroke-width="2" stroke-dasharray="22 7 3 7"/><path d="M 480 245 C 580 245 560 400 670 425 S 800 480 800 570" fill="none" stroke="#1B2730" stroke-width="32"/><path d="M 480 245 C 580 245 560 400 670 425 S 800 480 800 570" fill="none" stroke="#FCFBF7" stroke-width="28"/><path d="M 480 245 C 580 245 560 400 670 425 S 800 480 800 570" fill="none" stroke="#1B2730" stroke-width="1" stroke-dasharray="3 9"/><rect x="110" y="90" width="240" height="190" fill="url(#hatch)" stroke="#1B2730" stroke-width="4"/><rect x="350" y="170" width="130" height="110" fill="url(#pave)" stroke="#1B2730" stroke-width="2"/><circle cx="730" cy="135" r="52" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><circle cx="730" cy="135" r="32" fill="none" stroke="#1B2730" stroke-width="1" stroke-dasharray="5 5"/><path d="M 736 135 L 753 135" stroke="#1B2730" stroke-width="1.5"/><path d="M 734 139 L 747 152" stroke="#1B2730" stroke-width="1.5"/><path d="M 730 141 L 730 158" stroke="#1B2730" stroke-width="1.5"/><path d="M 726 139 L 713 152" stroke="#1B2730" stroke-width="1.5"/><path d="M 724 135 L 707 135" stroke="#1B2730" stroke-width="1.5"/><path d="M 726 131 L 713 118" stroke="#1B2730" stroke-width="1.5"/><path d="M 730 129 L 730 112" stroke="#1B2730" stroke-width="1.5"/><path d="M 734 131 L 747 118" stroke="#1B2730" stroke-width="1.5"/><circle cx="730" cy="135" r="3" fill="#1B2730"/><circle cx="612" cy="112" r="34" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><circle cx="612" cy="112" r="21" fill="none" stroke="#1B2730" stroke-width="1" stroke-dasharray="5 5"/><path d="M 618 112 L 627 112" stroke="#1B2730" stroke-width="1.5"/><path d="M 616 116 L 623 123" stroke="#1B2730" stroke-width="1.5"/><path d="M 612 118 L 612 127" stroke="#1B2730" stroke-width="1.5"/><path d="M 608 116 L 601 123" stroke="#1B2730" stroke-width="1.5"/><path d="M 606 112 L 597 112" stroke="#1B2730" stroke-width="1.5"/><path d="M 608 108 L 601 101" stroke="#1B2730" stroke-width="1.5"/><path d="M 612 106 L 612 97" stroke="#1B2730" stroke-width="1.5"/><path d="M 616 108 L 623 101" stroke="#1B2730" stroke-width="1.5"/><circle cx="612" cy="112" r="3" fill="#1B2730"/><circle cx="160" cy="480" r="46" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><circle cx="160" cy="480" r="29" fill="none" stroke="#1B2730" stroke-width="1" stroke-dasharray="5 5"/><path d="M 166 480 L 181 480" stroke="#1B2730" stroke-width="1.5"/><path d="M 164 484 L 175 495" stroke="#1B2730" stroke-width="1.5"/><path d="M 160 486 L 160 501" stroke="#1B2730" stroke-width="1.5"/><path d="M 156 484 L 145 495" stroke="#1B2730" stroke-width="1.5"/><path d="M 154 480 L 139 480" stroke="#1B2730" stroke-width="1.5"/><path d="M 156 476 L 145 465" stroke="#1B2730" stroke-width="1.5"/><path d="M 160 474 L 160 459" stroke="#1B2730" stroke-width="1.5"/><path d="M 164 476 L 175 465" stroke="#1B2730" stroke-width="1.5"/><circle cx="160" cy="480" r="3" fill="#1B2730"/><circle cx="100" cy="320" r="14" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><circle cx="100" cy="352" r="14" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><circle cx="100" cy="384" r="14" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><path d="M 232 402 C 250 350 350 348 402 380 C 452 412 430 482 362 492 C 300 502 212 472 232 402 Z" fill="url(#dots)" stroke="#C63D22" stroke-width="4"/><ellipse cx="600" cy="300" rx="62" ry="38" fill="#F5F2EA" stroke="#1B2730" stroke-width="2"/><ellipse cx="600" cy="300" rx="44" ry="25" fill="none" stroke="#1B2730" stroke-width="1"/><ellipse cx="600" cy="300" rx="25" ry="12" fill="none" stroke="#1B2730" stroke-width="1"/><path d="M 70 26 L 870 26" stroke="#1B2730" stroke-width="2" fill="none"/><path d="M 63 33 L 77 19" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 70 14 L 70 38" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 863 33 L 877 19" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 870 14 L 870 38" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 46 50 L 46 570" stroke="#1B2730" stroke-width="2" fill="none"/><path d="M 39 57 L 53 43" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 34 50 L 58 50" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 39 577 L 53 563" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 34 570 L 58 570" stroke="#1B2730" stroke-width="1.5" fill="none"/><circle cx="836" cy="116" r="20" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 836 98 L 845 128 L 836 121 L 827 128 Z" fill="#1B2730"/><rect x="70" y="590" width="100" height="10" fill="#1B2730"/><rect x="170" y="590" width="100" height="10" fill="#FCFBF7" stroke="#1B2730" stroke-width="1.5"/></svg><p class="dl" style="left:428px; top:-6px">40,0 м</p><p class="dl-v" style="left:6px; top:268px">26,0 м</p><p class="dl" style="left:284px; top:580px">0 — 5 — 10 м</p><p class="dl" style="left:829px; top:60px">С</p><p class="co" style="left:211px; top:166px">1</p><p class="co" style="left:396px; top:206px">2</p><p class="co" style="left:306px; top:402px; border:2px solid #C63D22; color:#C63D22">3</p><p class="co" style="left:581px; top:281px">4</p><p class="co" style="left:650px; top:440px">5</p><p class="co" style="left:711px; top:182px">6</p><p class="co" style="left:124px; top:333px">7</p><p class="tag abs" style="left:236px; top:500px">ЦВЕТНИК 53 м²</p></div>
+<div class="side">
+<p class="label">ЭКСПЛИКАЦИЯ</p>
+<table class="spec tight2">
+<tr><td class="p" style="width:15%">1</td><td>Дом</td><td class="p" style="width:26%">114 м²</td></tr>
+<tr><td class="p">2</td><td>Терраса</td><td class="p">36 м²</td></tr>
+<tr><td class="p">3</td><td>Цветник</td><td class="p">53 м²</td></tr>
+<tr><td class="p">4</td><td>Пруд</td><td class="p">18 м²</td></tr>
+<tr><td class="p">5</td><td>Дорожка</td><td class="p">25 м</td></tr>
+<tr><td class="p">6, 7</td><td>Деревья, кусты</td><td class="p">3 + 3 шт.</td></tr>
+</table>
+<p class="label" style="margin-top:18px">ВЕДОМОСТЬ ЦВЕТНИКА · ПОЗИЦИЯ 3</p>
+<table class="spec tight2">
+<tr><td>Гортензия метельчатая</td><td class="p" style="width:10%">5</td><td style="width:40%">июль — сентябрь</td></tr>
+<tr><td>Шалфей дубравный</td><td class="p">12</td><td>июнь — август</td></tr>
+<tr><td>Хоста, в тени дерева</td><td class="p">7</td><td>июль</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="txt">Claude чертит по твоим размерам, ведёт ведомость, подбирает питомники, считает бюджет.</p>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 12 / 22</p>
+</section>
+<section id="flat" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПРИМЕР 2 · КВАРТИРА</p>
+<h2>План по размерам — и из него модель</h2>
+<div class="host" style="width:1664px; height:497px; margin-top:28px">
+<div style="position:absolute; left:0; top:0; width:636px; height:497px"><div class="host" style="width:636px; height:497px"><svg aria-label="План квартиры 9,4 на 6,2 метра: кухня, гостиная, спальня, ванная, холл; окна, двери, размерные цепочки в миллиметрах" style="position:absolute; left:0; top:0" width="636" height="497" viewBox="0 0 636 497"><rect x="86" y="74" width="526" height="347" fill="#FCFBF7"/><rect x="95" y="83" width="508" height="329" fill="none" stroke="#1B2730" stroke-width="18"/><path d="M 288 82 L 288 264" stroke="#1B2730" stroke-width="8"/><path d="M 94 264 L 604 264" stroke="#1B2730" stroke-width="8"/><path d="M 377 264 L 377 413" stroke="#1B2730" stroke-width="8"/><path d="M 500 264 L 500 413" stroke="#1B2730" stroke-width="8"/><path d="M 142 83 L 232 83" stroke="#FCFBF7" stroke-width="20"/><rect x="142" y="74" width="90" height="18" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 142 83 L 232 83" stroke="#1B2730" stroke-width="2"/><path d="M 355 83 L 534 83" stroke="#FCFBF7" stroke-width="20"/><rect x="355" y="74" width="179" height="18" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 355 83 L 534 83" stroke="#1B2730" stroke-width="2"/><path d="M 164 412 L 288 412" stroke="#FCFBF7" stroke-width="20"/><rect x="164" y="403" width="124" height="18" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 164 412 L 288 412" stroke="#1B2730" stroke-width="2"/><path d="M 288 248 L 288 203" stroke="#FCFBF7" stroke-width="10"/><path d="M 288 248 L 332 248" stroke="#1B2730" stroke-width="3"/><path d="M 332 248 A 44 44 0 0 0 288 203" fill="none" stroke="#1B2730" stroke-width="1.5"/><path d="M 316 264 L 360 264" stroke="#FCFBF7" stroke-width="10"/><path d="M 316 264 L 316 309" stroke="#1B2730" stroke-width="3"/><path d="M 316 309 A 45 45 0 0 0 360 264" fill="none" stroke="#1B2730" stroke-width="1.5"/><path d="M 573 264 L 528 264" stroke="#FCFBF7" stroke-width="10"/><path d="M 573 264 L 573 309" stroke="#1B2730" stroke-width="3"/><path d="M 573 309 A 45 45 0 0 1 528 264" fill="none" stroke="#1B2730" stroke-width="1.5"/><path d="M 500 315 L 500 354" stroke="#FCFBF7" stroke-width="10"/><path d="M 500 315 L 540 315" stroke="#1B2730" stroke-width="3"/><path d="M 540 315 A 40 40 0 0 1 500 354" fill="none" stroke="#1B2730" stroke-width="1.5"/><path d="M 603 368 L 603 318" stroke="#FCFBF7" stroke-width="20"/><path d="M 603 368 L 553 368" stroke="#1B2730" stroke-width="3"/><path d="M 553 368 A 50 50 0 0 1 603 318" fill="none" stroke="#1B2730" stroke-width="1.5"/><path d="M 86 30 L 612 30" stroke="#C63D22" stroke-width="2" fill="none"/><path d="M 79 37 L 93 23" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 86 18 L 86 42" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 281 37 L 295 23" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 288 18 L 288 42" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 605 37 L 619 23" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 612 18 L 612 42" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 40 74 L 40 421" stroke="#C63D22" stroke-width="2" fill="none"/><path d="M 33 81 L 47 67" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 28 74 L 52 74" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 33 271 L 47 257" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 28 264 L 52 264" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 33 428 L 47 414" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 28 421 L 52 421" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 86 455 L 612 455" stroke="#C63D22" stroke-width="2" fill="none"/><path d="M 79 462 L 93 448" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 86 443 L 86 467" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 370 462 L 384 448" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 377 443 L 377 467" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 493 462 L 507 448" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 500 443 L 500 467" stroke="#C63D22" stroke-width="1.5" fill="none"/><path d="M 605 462 L 619 448" stroke="#C63D22" stroke-width="3" fill="none"/><path d="M 612 443 L 612 467" stroke="#C63D22" stroke-width="1.5" fill="none"/></svg><p class="dl-acc" style="left:159px; top:-6px">3600</p><p class="dl-acc" style="left:422px; top:-6px">5800</p><p class="dl-v-acc" style="left:0; top:141px">3400</p><p class="dl-v-acc" style="left:0; top:315px">2800</p><p class="dl-acc" style="left:204px; top:461px">5200</p><p class="dl-acc" style="left:411px; top:461px">2200</p><p class="dl-acc" style="left:528px; top:461px">2000</p><p class="co" style="left:114px; top:102px">1</p><p class="dl" style="left:114px; top:147px">КУХНЯ</p><p class="dl" style="left:114px; top:176px">12,2 м²</p><p class="co" style="left:388px; top:102px">2</p><p class="dl" style="left:388px; top:147px">ГОСТИНАЯ</p><p class="dl" style="left:388px; top:176px">19,7 м²</p><p class="co" style="left:114px; top:278px">3</p><p class="dl" style="left:114px; top:326px">СПАЛЬНЯ</p><p class="dl" style="left:114px; top:355px">14,6 м²</p><p class="co" style="left:388px; top:278px">4</p><p class="dl" style="left:388px; top:326px">ВАННАЯ</p><p class="dl" style="left:388px; top:355px">6,2 м²</p><p class="dl" style="left:513px; top:372px">ХОЛЛ</p></div></div>
+<x-connector class="wire" x1="666" y1="248" x2="806" y2="248" style="border-width:3px"></x-connector>
+<div style="position:absolute; left:836px; top:13px; width:760px; height:470px"><div class="host" style="width:760px; height:470px"><svg aria-label="Аксонометрия той же квартиры: стены срезаны на одной высоте, срез залит тёмным; комнаты пронумерованы так же, как на плане; внутри мебель" style="position:absolute; left:0; top:0" width="760" height="470" viewBox="0 0 760 470"><path d="M 300 78 L 674 294 L 427 437 L 53 221 Z" fill="#F3EFE5" stroke="#1B2730" stroke-width="2" stroke-linejoin="round"/><path d="M 288 85 L 328 108 L 328 71 L 288 48 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 340 101 L 328 108 L 328 71 L 340 64 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 300 41 L 340 64 L 328 71 L 288 48 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 256 103 L 268 110 L 268 73 L 256 66 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 300 92 L 268 110 L 268 73 L 300 55 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 288 48 L 300 55 L 268 73 L 256 66 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 328 108 L 360 126 L 360 110 L 328 91 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 372 119 L 360 126 L 360 110 L 372 103 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 340 84 L 372 103 L 360 110 L 328 91 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 224 122 L 236 129 L 236 92 L 224 85 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 268 110 L 236 129 L 236 92 L 268 73 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 256 66 L 268 73 L 236 92 L 224 85 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 360 126 L 392 145 L 392 128 L 360 110 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 404 138 L 392 145 L 392 128 L 404 121 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 372 103 L 404 121 L 392 128 L 360 110 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 196 156 L 220 170 L 220 142 L 196 129 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 324 110 L 220 170 L 220 142 L 324 83 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 300 69 L 324 83 L 220 142 L 196 129 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 192 140 L 204 147 L 204 110 L 192 103 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 236 129 L 204 147 L 204 110 L 236 92 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 224 85 L 236 92 L 204 110 L 192 103 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 392 145 L 421 162 L 421 125 L 392 108 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 433 155 L 421 162 L 421 125 L 433 118 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 404 101 L 433 118 L 421 125 L 392 108 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 161 158 L 173 165 L 173 129 L 161 122 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 204 147 L 173 165 L 173 129 L 204 110 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 192 103 L 204 110 L 173 129 L 161 122 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 421 162 L 450 178 L 450 142 L 421 125 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 462 172 L 450 178 L 450 142 L 462 135 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 433 118 L 462 135 L 450 142 L 421 125 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 129 177 L 141 184 L 141 147 L 129 140 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 173 165 L 141 184 L 141 147 L 173 129 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 161 122 L 173 129 L 141 147 L 129 140 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 174 164 L 204 182 L 204 145 L 174 128 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 209 179 L 204 182 L 204 145 L 209 142 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 179 125 L 209 142 L 204 145 L 174 128 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 288 172 L 332 198 L 332 175 L 288 149 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 368 177 L 332 198 L 332 175 L 368 154 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 324 129 L 368 154 L 332 175 L 288 149 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 389 189 L 394 192 L 394 155 L 389 153 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 434 169 L 394 192 L 394 155 L 434 132 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 429 130 L 434 132 L 394 155 L 389 153 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 450 178 L 479 195 L 479 158 L 450 142 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 491 188 L 479 195 L 479 158 L 491 152 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 462 135 L 491 152 L 479 158 L 450 142 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 204 182 L 235 199 L 235 163 L 204 145 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 239 197 L 235 199 L 235 163 L 239 160 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 209 142 L 239 160 L 235 163 L 204 145 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 97 195 L 109 202 L 109 165 L 97 158 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 141 184 L 109 202 L 109 165 L 141 147 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 129 140 L 141 147 L 109 165 L 97 158 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 479 195 L 511 214 L 511 197 L 479 179 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 523 207 L 511 214 L 511 197 L 523 190 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 491 172 L 523 190 L 511 197 L 479 179 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 349 212 L 354 215 L 354 178 L 349 176 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 394 192 L 354 215 L 354 178 L 394 155 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 389 153 L 394 155 L 354 178 L 349 176 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 235 199 L 265 217 L 265 180 L 235 163 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 270 214 L 265 217 L 265 180 L 270 177 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 239 160 L 270 177 L 265 180 L 235 163 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 65 214 L 77 221 L 77 184 L 65 177 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 109 202 L 77 221 L 77 184 L 109 165 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 97 158 L 109 165 L 77 184 L 65 177 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 511 214 L 543 232 L 543 216 L 511 197 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 555 225 L 543 232 L 543 216 L 555 209 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 523 190 L 555 209 L 543 216 L 511 197 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 93 221 L 173 267 L 173 251 L 93 204 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 244 225 L 173 267 L 173 251 L 244 209 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 165 163 L 244 209 L 173 251 L 93 204 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 265 217 L 295 234 L 295 198 L 265 180 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 300 232 L 295 234 L 295 198 L 300 195 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 270 177 L 300 195 L 295 198 L 265 180 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 53 221 L 81 237 L 81 200 L 53 184 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 93 230 L 81 237 L 81 200 L 93 193 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 65 177 L 93 193 L 81 200 L 53 184 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 308 236 L 313 239 L 313 202 L 308 199 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 322 233 L 313 239 L 313 202 L 322 197 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 318 194 L 322 197 L 313 202 L 308 199 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 543 232 L 575 250 L 575 234 L 543 216 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 587 244 L 575 250 L 575 234 L 587 227 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 555 209 L 587 227 L 575 234 L 543 216 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 81 237 L 109 253 L 109 216 L 81 200 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 121 246 L 109 253 L 109 216 L 121 209 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 93 193 L 121 209 L 109 216 L 81 200 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 295 234 L 325 252 L 325 215 L 295 198 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 330 249 L 325 252 L 325 215 L 330 212 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 300 195 L 330 212 L 325 215 L 295 198 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 443 225 L 539 280 L 539 257 L 443 202 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 575 260 L 539 280 L 539 257 L 575 237 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 479 182 L 575 237 L 539 257 L 443 202 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 575 250 L 607 269 L 607 252 L 575 234 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 619 262 L 607 269 L 607 252 L 619 245 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 587 227 L 619 245 L 607 252 L 575 234 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 109 253 L 138 270 L 138 253 L 109 236 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 150 263 L 138 270 L 138 253 L 150 246 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 121 229 L 150 246 L 138 253 L 109 236 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 607 269 L 635 285 L 635 248 L 607 232 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 647 278 L 635 285 L 635 248 L 647 241 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 619 225 L 647 241 L 635 248 L 607 232 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 138 270 L 167 287 L 167 270 L 138 253 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 179 280 L 167 287 L 167 270 L 179 263 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 150 246 L 179 263 L 167 270 L 138 253 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 423 269 L 471 296 L 471 283 L 423 255 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 495 283 L 471 296 L 471 283 L 495 269 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 447 241 L 495 269 L 471 283 L 423 255 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 357 270 L 387 288 L 387 251 L 357 233 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 392 285 L 387 288 L 387 251 L 392 248 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 362 231 L 392 248 L 387 251 L 357 233 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 335 295 L 339 297 L 339 260 L 335 258 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 372 279 L 339 297 L 339 260 L 372 242 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 367 239 L 372 242 L 339 260 L 335 258 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 635 285 L 663 301 L 663 264 L 635 248 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 674 294 L 663 301 L 663 264 L 674 257 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 647 241 L 674 257 L 663 264 L 635 248 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 167 287 L 196 303 L 196 287 L 167 270 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 208 296 L 196 303 L 196 287 L 208 280 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 179 263 L 208 280 L 196 287 L 167 270 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 387 288 L 417 305 L 417 268 L 387 251 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 422 302 L 417 305 L 417 268 L 422 265 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 392 248 L 422 265 L 417 268 L 387 251 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 302 313 L 307 316 L 307 279 L 302 276 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 339 297 L 307 316 L 307 279 L 339 260 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 335 258 L 339 260 L 307 279 L 302 276 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 618 313 L 630 320 L 630 283 L 618 276 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 663 301 L 630 320 L 630 283 L 663 264 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 651 257 L 663 264 L 630 283 L 618 276 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 196 303 L 229 322 L 229 286 L 196 267 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 241 316 L 229 322 L 229 286 L 241 279 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 208 260 L 241 279 L 229 286 L 196 267 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 417 305 L 447 322 L 447 285 L 417 268 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 452 319 L 447 322 L 447 285 L 452 282 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 422 265 L 452 282 L 447 285 L 417 268 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 270 332 L 275 335 L 275 298 L 270 295 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 307 316 L 275 335 L 275 298 L 307 279 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 302 276 L 307 279 L 275 298 L 270 295 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 586 331 L 598 338 L 598 302 L 586 295 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 630 320 L 598 338 L 598 302 L 630 283 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 618 276 L 630 283 L 598 302 L 586 295 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 229 322 L 262 342 L 262 305 L 229 286 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 274 335 L 262 342 L 262 305 L 274 298 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 241 279 L 274 298 L 262 305 L 229 286 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 447 322 L 477 339 L 477 302 L 447 285 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 482 337 L 477 339 L 477 302 L 482 300 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 452 282 L 482 300 L 477 302 L 447 285 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 421 346 L 426 348 L 426 312 L 421 309 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 459 329 L 426 348 L 426 312 L 459 292 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 455 290 L 459 292 L 426 312 L 421 309 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 554 350 L 566 357 L 566 320 L 554 313 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 598 338 L 566 357 L 566 320 L 598 302 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 586 295 L 598 302 L 566 320 L 554 313 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 288 336 L 358 376 L 358 357 L 288 317 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 388 359 L 358 376 L 358 357 L 388 340 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 318 300 L 388 340 L 358 357 L 288 317 Z" fill="#EAE5D8" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 262 342 L 295 361 L 295 324 L 262 305 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 307 354 L 295 361 L 295 324 L 307 317 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 274 298 L 307 317 L 295 324 L 262 305 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 509 358 L 525 367 L 525 330 L 509 321 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 529 364 L 525 367 L 525 330 L 529 327 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 514 318 L 529 327 L 525 330 L 509 321 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 521 369 L 533 376 L 533 339 L 521 332 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 566 357 L 533 376 L 533 339 L 566 320 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 554 313 L 566 320 L 533 339 L 521 332 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 295 361 L 328 380 L 328 343 L 295 324 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 340 373 L 328 380 L 328 343 L 340 336 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 307 317 L 340 336 L 328 343 L 295 324 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 357 383 L 362 385 L 362 348 L 357 346 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 398 365 L 362 385 L 362 348 L 398 328 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 393 325 L 398 328 L 362 348 L 357 346 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 489 387 L 501 394 L 501 357 L 489 351 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 533 376 L 501 394 L 501 357 L 533 339 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 521 332 L 533 339 L 501 357 L 489 351 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 328 380 L 361 399 L 361 362 L 328 343 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 373 392 L 361 399 L 361 362 L 373 355 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 340 336 L 373 355 L 361 362 L 328 343 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 361 399 L 394 418 L 394 381 L 361 362 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 406 411 L 394 418 L 394 381 L 406 374 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 373 355 L 406 374 L 394 381 L 361 362 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 427 423 L 439 430 L 439 393 L 427 386 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 465 415 L 439 430 L 439 393 L 465 378 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 453 371 L 465 378 L 439 393 L 427 386 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/><path d="M 394 418 L 427 437 L 427 400 L 394 381 Z" fill="#DCD7CA" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 439 430 L 427 437 L 427 400 L 439 393 Z" fill="#C3BDAE" stroke="#1B2730" stroke-width="1" stroke-linejoin="round"/><path d="M 406 374 L 439 393 L 427 400 L 394 381 Z" fill="#1B2730" stroke="#3A4852" stroke-width="1" stroke-linejoin="round"/></svg><p class="co" style="left:269px; top:179px">1</p><p class="co" style="left:516px; top:300px">2</p><p class="co" style="left:237px; top:250px">3</p><p class="co" style="left:361px; top:303px">4</p></div></div>
+<p class="tag abs" style="left:646px; top:14px">РАЗМЕРЫ — ЧИСЛАМИ</p>
+</div>
+<div class="spacer"></div>
+<div class="row3">
+<div class="cell"><p class="cd">Рисунок от руки — подсказка. Модель строится по числам на красных размерных линиях.</p></div>
+<div class="cell"><p class="cd">Перестановки хранятся версиями: А, Б, В. К любой можно вернуться.</p></div>
+<div class="cell"><p class="cd">На выходе: план, площади комнат, объёмная модель. Файл для SketchUp проверим на деле.</p></div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 13 / 22</p>
+</section>
+<section id="knit" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПРИМЕР 3 · ВЯЗАНИЕ</p>
+<h2>Схема по клеткам с расчётом петель</h2>
+<div class="draw">
+<div class="host" style="width:752px; height:580px"><svg aria-label="Схема жаккардового узора по клеткам: две снежинки между рядами точек, 24 петли на 15 рядов, раппорт 12 петель отмечен скобкой" style="position:absolute; left:0; top:0" width="752" height="580" viewBox="0 0 752 580"><rect x="20" y="64" width="672" height="420" fill="#FCFBF7"/><rect x="20" y="64" width="28" height="28" fill="#1B2730"/><rect x="76" y="64" width="28" height="28" fill="#1B2730"/><rect x="132" y="64" width="28" height="28" fill="#1B2730"/><rect x="188" y="64" width="28" height="28" fill="#1B2730"/><rect x="244" y="64" width="28" height="28" fill="#1B2730"/><rect x="300" y="64" width="28" height="28" fill="#1B2730"/><rect x="356" y="64" width="28" height="28" fill="#1B2730"/><rect x="412" y="64" width="28" height="28" fill="#1B2730"/><rect x="468" y="64" width="28" height="28" fill="#1B2730"/><rect x="524" y="64" width="28" height="28" fill="#1B2730"/><rect x="580" y="64" width="28" height="28" fill="#1B2730"/><rect x="636" y="64" width="28" height="28" fill="#1B2730"/><rect x="104" y="120" width="28" height="28" fill="#1B2730"/><rect x="160" y="120" width="28" height="28" fill="#1B2730"/><rect x="216" y="120" width="28" height="28" fill="#1B2730"/><rect x="440" y="120" width="28" height="28" fill="#1B2730"/><rect x="496" y="120" width="28" height="28" fill="#1B2730"/><rect x="552" y="120" width="28" height="28" fill="#1B2730"/><rect x="48" y="148" width="28" height="28" fill="#1B2730"/><rect x="132" y="148" width="28" height="28" fill="#1B2730"/><rect x="160" y="148" width="28" height="28" fill="#1B2730"/><rect x="188" y="148" width="28" height="28" fill="#1B2730"/><rect x="272" y="148" width="28" height="28" fill="#1B2730"/><rect x="384" y="148" width="28" height="28" fill="#1B2730"/><rect x="468" y="148" width="28" height="28" fill="#1B2730"/><rect x="496" y="148" width="28" height="28" fill="#1B2730"/><rect x="524" y="148" width="28" height="28" fill="#1B2730"/><rect x="608" y="148" width="28" height="28" fill="#1B2730"/><rect x="76" y="176" width="28" height="28" fill="#1B2730"/><rect x="160" y="176" width="28" height="28" fill="#1B2730"/><rect x="244" y="176" width="28" height="28" fill="#1B2730"/><rect x="412" y="176" width="28" height="28" fill="#1B2730"/><rect x="496" y="176" width="28" height="28" fill="#1B2730"/><rect x="580" y="176" width="28" height="28" fill="#1B2730"/><rect x="20" y="204" width="28" height="28" fill="#1B2730"/><rect x="104" y="204" width="28" height="28" fill="#1B2730"/><rect x="132" y="204" width="28" height="28" fill="#1B2730"/><rect x="160" y="204" width="28" height="28" fill="#1B2730"/><rect x="188" y="204" width="28" height="28" fill="#1B2730"/><rect x="216" y="204" width="28" height="28" fill="#1B2730"/><rect x="300" y="204" width="28" height="28" fill="#1B2730"/><rect x="356" y="204" width="28" height="28" fill="#1B2730"/><rect x="440" y="204" width="28" height="28" fill="#1B2730"/><rect x="468" y="204" width="28" height="28" fill="#1B2730"/><rect x="496" y="204" width="28" height="28" fill="#1B2730"/><rect x="524" y="204" width="28" height="28" fill="#1B2730"/><rect x="552" y="204" width="28" height="28" fill="#1B2730"/><rect x="636" y="204" width="28" height="28" fill="#1B2730"/><rect x="48" y="232" width="28" height="28" fill="#1B2730"/><rect x="104" y="232" width="28" height="28" fill="#1B2730"/><rect x="132" y="232" width="28" height="28" fill="#1B2730"/><rect x="160" y="232" width="28" height="28" fill="#1B2730"/><rect x="188" y="232" width="28" height="28" fill="#1B2730"/><rect x="216" y="232" width="28" height="28" fill="#1B2730"/><rect x="272" y="232" width="28" height="28" fill="#1B2730"/><rect x="384" y="232" width="28" height="28" fill="#1B2730"/><rect x="440" y="232" width="28" height="28" fill="#1B2730"/><rect x="468" y="232" width="28" height="28" fill="#1B2730"/><rect x="496" y="232" width="28" height="28" fill="#1B2730"/><rect x="524" y="232" width="28" height="28" fill="#1B2730"/><rect x="552" y="232" width="28" height="28" fill="#1B2730"/><rect x="608" y="232" width="28" height="28" fill="#1B2730"/><rect x="20" y="260" width="28" height="28" fill="#1B2730"/><rect x="48" y="260" width="28" height="28" fill="#1B2730"/><rect x="76" y="260" width="28" height="28" fill="#1B2730"/><rect x="104" y="260" width="28" height="28" fill="#1B2730"/><rect x="132" y="260" width="28" height="28" fill="#1B2730"/><rect x="160" y="260" width="28" height="28" fill="#1B2730"/><rect x="188" y="260" width="28" height="28" fill="#1B2730"/><rect x="216" y="260" width="28" height="28" fill="#1B2730"/><rect x="244" y="260" width="28" height="28" fill="#1B2730"/><rect x="272" y="260" width="28" height="28" fill="#1B2730"/><rect x="300" y="260" width="28" height="28" fill="#1B2730"/><rect x="356" y="260" width="28" height="28" fill="#1B2730"/><rect x="384" y="260" width="28" height="28" fill="#1B2730"/><rect x="412" y="260" width="28" height="28" fill="#1B2730"/><rect x="440" y="260" width="28" height="28" fill="#1B2730"/><rect x="468" y="260" width="28" height="28" fill="#1B2730"/><rect x="496" y="260" width="28" height="28" fill="#1B2730"/><rect x="524" y="260" width="28" height="28" fill="#1B2730"/><rect x="552" y="260" width="28" height="28" fill="#1B2730"/><rect x="580" y="260" width="28" height="28" fill="#1B2730"/><rect x="608" y="260" width="28" height="28" fill="#1B2730"/><rect x="636" y="260" width="28" height="28" fill="#1B2730"/><rect x="48" y="288" width="28" height="28" fill="#1B2730"/><rect x="104" y="288" width="28" height="28" fill="#1B2730"/><rect x="132" y="288" width="28" height="28" fill="#1B2730"/><rect x="160" y="288" width="28" height="28" fill="#1B2730"/><rect x="188" y="288" width="28" height="28" fill="#1B2730"/><rect x="216" y="288" width="28" height="28" fill="#1B2730"/><rect x="272" y="288" width="28" height="28" fill="#1B2730"/><rect x="384" y="288" width="28" height="28" fill="#1B2730"/><rect x="440" y="288" width="28" height="28" fill="#1B2730"/><rect x="468" y="288" width="28" height="28" fill="#1B2730"/><rect x="496" y="288" width="28" height="28" fill="#1B2730"/><rect x="524" y="288" width="28" height="28" fill="#1B2730"/><rect x="552" y="288" width="28" height="28" fill="#1B2730"/><rect x="608" y="288" width="28" height="28" fill="#1B2730"/><rect x="20" y="316" width="28" height="28" fill="#1B2730"/><rect x="104" y="316" width="28" height="28" fill="#1B2730"/><rect x="132" y="316" width="28" height="28" fill="#1B2730"/><rect x="160" y="316" width="28" height="28" fill="#1B2730"/><rect x="188" y="316" width="28" height="28" fill="#1B2730"/><rect x="216" y="316" width="28" height="28" fill="#1B2730"/><rect x="300" y="316" width="28" height="28" fill="#1B2730"/><rect x="356" y="316" width="28" height="28" fill="#1B2730"/><rect x="440" y="316" width="28" height="28" fill="#1B2730"/><rect x="468" y="316" width="28" height="28" fill="#1B2730"/><rect x="496" y="316" width="28" height="28" fill="#1B2730"/><rect x="524" y="316" width="28" height="28" fill="#1B2730"/><rect x="552" y="316" width="28" height="28" fill="#1B2730"/><rect x="636" y="316" width="28" height="28" fill="#1B2730"/><rect x="76" y="344" width="28" height="28" fill="#1B2730"/><rect x="160" y="344" width="28" height="28" fill="#1B2730"/><rect x="244" y="344" width="28" height="28" fill="#1B2730"/><rect x="412" y="344" width="28" height="28" fill="#1B2730"/><rect x="496" y="344" width="28" height="28" fill="#1B2730"/><rect x="580" y="344" width="28" height="28" fill="#1B2730"/><rect x="48" y="372" width="28" height="28" fill="#1B2730"/><rect x="132" y="372" width="28" height="28" fill="#1B2730"/><rect x="160" y="372" width="28" height="28" fill="#1B2730"/><rect x="188" y="372" width="28" height="28" fill="#1B2730"/><rect x="272" y="372" width="28" height="28" fill="#1B2730"/><rect x="384" y="372" width="28" height="28" fill="#1B2730"/><rect x="468" y="372" width="28" height="28" fill="#1B2730"/><rect x="496" y="372" width="28" height="28" fill="#1B2730"/><rect x="524" y="372" width="28" height="28" fill="#1B2730"/><rect x="608" y="372" width="28" height="28" fill="#1B2730"/><rect x="104" y="400" width="28" height="28" fill="#1B2730"/><rect x="160" y="400" width="28" height="28" fill="#1B2730"/><rect x="216" y="400" width="28" height="28" fill="#1B2730"/><rect x="440" y="400" width="28" height="28" fill="#1B2730"/><rect x="496" y="400" width="28" height="28" fill="#1B2730"/><rect x="552" y="400" width="28" height="28" fill="#1B2730"/><rect x="20" y="456" width="28" height="28" fill="#1B2730"/><rect x="76" y="456" width="28" height="28" fill="#1B2730"/><rect x="132" y="456" width="28" height="28" fill="#1B2730"/><rect x="188" y="456" width="28" height="28" fill="#1B2730"/><rect x="244" y="456" width="28" height="28" fill="#1B2730"/><rect x="300" y="456" width="28" height="28" fill="#1B2730"/><rect x="356" y="456" width="28" height="28" fill="#1B2730"/><rect x="412" y="456" width="28" height="28" fill="#1B2730"/><rect x="468" y="456" width="28" height="28" fill="#1B2730"/><rect x="524" y="456" width="28" height="28" fill="#1B2730"/><rect x="580" y="456" width="28" height="28" fill="#1B2730"/><rect x="636" y="456" width="28" height="28" fill="#1B2730"/><path d="M 20 64 L 20 484" stroke="#1B2730" stroke-width="3"/><path d="M 48 64 L 48 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 76 64 L 76 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 104 64 L 104 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 132 64 L 132 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 160 64 L 160 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 188 64 L 188 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 216 64 L 216 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 244 64 L 244 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 272 64 L 272 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 300 64 L 300 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 328 64 L 328 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 356 64 L 356 484" stroke="#1B2730" stroke-width="3"/><path d="M 384 64 L 384 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 412 64 L 412 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 440 64 L 440 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 468 64 L 468 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 496 64 L 496 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 524 64 L 524 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 552 64 L 552 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 580 64 L 580 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 608 64 L 608 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 636 64 L 636 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 664 64 L 664 484" stroke="#C9C2B2" stroke-width="1"/><path d="M 692 64 L 692 484" stroke="#1B2730" stroke-width="3"/><path d="M 20 64 L 692 64" stroke="#1B2730" stroke-width="3"/><path d="M 20 92 L 692 92" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 120 L 692 120" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 148 L 692 148" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 176 L 692 176" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 204 L 692 204" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 232 L 692 232" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 260 L 692 260" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 288 L 692 288" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 316 L 692 316" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 344 L 692 344" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 372 L 692 372" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 400 L 692 400" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 428 L 692 428" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 456 L 692 456" stroke="#C9C2B2" stroke-width="1"/><path d="M 20 484 L 692 484" stroke="#1B2730" stroke-width="3"/><path d="M 356 44 L 692 44 M 356 32 L 356 56 M 692 32 L 692 56" stroke="#C63D22" stroke-width="4" fill="none"/><rect x="20" y="546" width="24" height="24" fill="#1B2730"/><rect x="250" y="546" width="24" height="24" fill="#FCFBF7" stroke="#1B2730" stroke-width="1.5"/></svg><p class="tag abs" style="right:412px; top:26px">РАППОРТ 12 ПЕТЕЛЬ</p><p class="dl" style="left:56px; top:543px">ЦВЕТ Б</p><p class="dl" style="left:286px; top:543px">ЦВЕТ А</p><p class="dl" style="left:450px; top:543px">← СЧЁТ ПЕТЕЛЬ</p><p class="dl" style="left:706px; top:454px">1</p><p class="dl" style="left:706px; top:342px">5</p><p class="dl" style="left:706px; top:202px">10</p><p class="dl" style="left:706px; top:62px">15</p><p class="dl" style="left:672px; top:492px">1</p><p class="dl" style="left:532px; top:492px">6</p><p class="dl" style="left:356px; top:492px">12</p><p class="dl" style="left:188px; top:492px">18</p><p class="dl" style="left:20px; top:492px">24</p></div>
+<div class="side">
+<p class="label">РАСЧЁТ ПОД ТВОЮ ПРЯЖУ</p>
+<div class="calc" style="margin-top:0"><p class="mono">ПЛОТНОСТЬ  22 петли × 30 рядов на 10 см</p><p class="mono">ШИРИНА     50 см</p><p class="mono">ПЕТЕЛЬ     50 × 22 ÷ 10 = 110</p><p class="mono">РАППОРТОВ  9 × 12 = 108, +2 кромочные</p><p class="mono">ВЫСОТА     15 рядов ÷ 30 × 10 = 5 см</p></div>
+<div class="spacer"></div>
+<p class="label">ЧТО ДЕЛАЕТ CLAUDE</p>
+<ul class="does"><li>переводит твой рисунок в клетки</li><li>пересчитывает под другую пряжу или размер</li><li>считает расход пряжи по образцу</li><li>собирает твою библиотеку узоров</li></ul>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 14 / 22</p>
+</section>
+<section id="tree" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПРИМЕР 4 · ДЕКОР</p>
+<h2>Ёлочка из фанеры с контровой подсветкой</h2>
+<div class="draw">
+<div class="host" style="width:900px; height:592px"><svg aria-label="Чертёж ёлочки из фанеры: вид спереди высотой 600 и шириной 420 миллиметров, пунктиром показана светодиодная лента на обратной стороне; разрез: фанера 6 мм на стойках 20 мм от стены, лента светит на стену" style="position:absolute; left:0; top:0" width="900" height="592" viewBox="0 0 900 592"><defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 L 0 12" stroke="#1B2730" stroke-width="2"/></pattern><pattern id="pave" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 0 0 L 26 0 M 0 0 L 0 26" stroke="#1B2730" stroke-width="1"/></pattern><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#C63D22"/><circle cx="11" cy="11" r="1.8" fill="#C63D22"/></pattern><pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M 0 0 L 0 9" stroke="#1B2730" stroke-width="1.2"/></pattern></defs><path d="M 210 56 L 287 166 L 250 166 L 331 291 L 276 291 L 364 437 L 232 437 L 232 496 L 188 496 L 188 437 L 56 437 L 144 291 L 89 291 L 170 166 L 133 166 L 210 56 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="3" stroke-linejoin="round"/><path d="M 210 82 L 265 179 L 239 179 L 297 289 L 258 289 L 321 418 L 226 418 L 226 470 L 194 470 L 194 418 L 99 418 L 162 289 L 123 289 L 181 179 L 155 179 L 210 82 Z" fill="none" stroke="#C63D22" stroke-width="4" stroke-dasharray="12 8" stroke-linejoin="round"/><path d="M 210 30 L 210 520" stroke="#1B2730" stroke-width="1" stroke-dasharray="24 6 3 6"/><path d="M 210 20 L 210 40" stroke="#1B2730" stroke-width="5"/><path d="M 210 30 L 244 30" stroke="#1B2730" stroke-width="2"/><path d="M 244 30 L 232 24 L 232 36 Z" fill="#1B2730"/><path d="M 210 510 L 210 530" stroke="#1B2730" stroke-width="5"/><path d="M 210 520 L 244 520" stroke="#1B2730" stroke-width="2"/><path d="M 244 520 L 232 514 L 232 526 Z" fill="#1B2730"/><circle cx="160" cy="150" r="9" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 146 150 L 174 150 M 160 136 L 160 164" stroke="#1B2730" stroke-width="1"/><circle cx="260" cy="150" r="9" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 246 150 L 274 150 M 260 136 L 260 164" stroke="#1B2730" stroke-width="1"/><circle cx="115" cy="400" r="9" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 101 400 L 129 400 M 115 386 L 115 414" stroke="#1B2730" stroke-width="1"/><circle cx="305" cy="400" r="9" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 291 400 L 319 400 M 305 386 L 305 414" stroke="#1B2730" stroke-width="1"/><path d="M 26 56 L 26 496" stroke="#1B2730" stroke-width="2" fill="none"/><path d="M 19 63 L 33 49" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 14 56 L 38 56" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 19 503 L 33 489" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 14 496 L 38 496" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 56 540 L 364 540" stroke="#1B2730" stroke-width="2" fill="none"/><path d="M 49 547 L 63 533" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 56 528 L 56 552" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 357 547 L 371 533" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 364 528 L 364 552" stroke="#1B2730" stroke-width="1.5" fill="none"/><rect x="760" y="56" width="44" height="440" fill="url(#hatch)" stroke="#1B2730" stroke-width="2"/><rect x="670" y="56" width="18" height="440" fill="#FCFBF7" stroke="#1B2730" stroke-width="3"/><rect x="670" y="56" width="18" height="440" fill="url(#hatch2)"/><path d="M 688 530 L 760 530" stroke="#1B2730" stroke-width="2" fill="none"/><path d="M 681 537 L 695 523" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 688 518 L 688 542" stroke="#1B2730" stroke-width="1.5" fill="none"/><path d="M 753 537 L 767 523" stroke="#1B2730" stroke-width="3" fill="none"/><path d="M 760 518 L 760 542" stroke="#1B2730" stroke-width="1.5" fill="none"/><rect x="688" y="146" width="72" height="16" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><rect x="688" y="386" width="72" height="16" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><rect x="688" y="86" width="12" height="20" fill="#C63D22"/><path d="M 702 96 L 758 40" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 96 L 758 68" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 96 L 758 96" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 96 L 758 124" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 96 L 758 152" stroke="#C63D22" stroke-width="1.5"/><rect x="688" y="446" width="12" height="20" fill="#C63D22"/><path d="M 702 456 L 758 400" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 456 L 758 428" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 456 L 758 456" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 456 L 758 484" stroke="#C63D22" stroke-width="1.5"/><path d="M 702 456 L 758 512" stroke="#C63D22" stroke-width="1.5"/><path d="M 600 256 L 679 256" stroke="#1B2730" stroke-width="1.5"/><circle cx="679" cy="256" r="4" fill="#1B2730"/><path d="M 600 154 L 724 154" stroke="#1B2730" stroke-width="1.5"/><circle cx="724" cy="154" r="4" fill="#1B2730"/><path d="M 600 456 L 694 456" stroke="#1B2730" stroke-width="1.5"/><circle cx="694" cy="456" r="4" fill="#1B2730"/></svg><p class="dl-v" style="left:-14px; top:246px">600</p><p class="dl" style="left:188px; top:548px">420</p><p class="dl" style="left:0; top:0px">ВИД СПЕРЕДИ</p><p class="dl" style="left:656px; top:0px">РАЗРЕЗ А–А</p><p class="dl" style="left:450px; top:240px">ФАНЕРА 6</p><p class="dl" style="left:450px; top:138px">СТОЙКА 20</p><p class="dl-acc" style="left:450px; top:440px">ЛЕНТА LED</p><p class="dl" style="left:816px; top:296px">СТЕНА</p><p class="dl" style="left:254px; top:14px">А</p><p class="dl" style="left:254px; top:504px">А</p><p class="dl" style="left:710px; top:540px">20</p><p class="dl" style="left:450px; top:540px">РАЗМЕРЫ В ММ</p></div>
+<div class="side">
+<p class="label">СПЕЦИФИКАЦИЯ</p>
+<table class="spec">
+<tr><td class="p" style="width:10%">1</td><td>Фанера 6 мм, 600 × 450</td><td class="p" style="width:22%">1 лист</td></tr>
+<tr><td class="p">2</td><td>Лента LED 12 В, тёплая</td><td class="p">2 м</td></tr>
+<tr><td class="p">3</td><td>Блок питания 12 В, 3 А</td><td class="p">1 шт.</td></tr>
+<tr><td class="p">4</td><td>Стойка дистанционная 20 мм</td><td class="p">4 шт.</td></tr>
+</table>
+<div class="calc"><p class="mono">2 м × 14,4 Вт/м = 28,8 Вт</p><p class="mono">блок 12 В × 3 А = 36 Вт — с запасом</p></div>
+<div class="spacer"></div>
+<p class="txt">Чертёж в натуральную величину: файл для лазерной резки или шаблон для лобзика.</p>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 15 / 22</p>
+</section>
+<section id="t2" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<p class="thesis-kicker">ВОПРОС</p>
+<p class="thesis">Чертёж готов. А&nbsp;что купить и&nbsp;как собрать?</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 16 / 22</p>
+</section>
+<section id="budget" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ПОДБОР И БЮДЖЕТ</p>
+<h2>Из спецификации — в смету с предложениями</h2>
+<div class="two">
+<div style="width:1100px">
+<table class="tbl" style="margin-top:0; font-size:28px">
+<tr class="tight"><th style="width:36%">ПОЗИЦИЯ</th><th style="width:32%">ГДЕ ИСКАТЬ</th><th style="width:18%">ДОЛЯ</th><th class="num" style="width:14%">ЦЕНА</th></tr>
+<tr><td>Фанера 6 мм, 600 × 450</td><td>строительный магазин</td><td><div class="barc" style="width:85px"></div></td><td class="num">25 zł</td></tr>
+<tr><td>Лента LED 12 В, 2 м</td><td>маркетплейс, 3 предложения</td><td><div class="barc" style="width:136px"></div></td><td class="num">40 zł</td></tr>
+<tr><td>Блок питания 12 В, 3 А</td><td>маркетплейс</td><td><div class="barc" style="width:153px"></div></td><td class="num">45 zł</td></tr>
+<tr><td>Стойки, провод, разъём</td><td>магазин электроники</td><td><div class="barc" style="width:92px"></div></td><td class="num">27 zł</td></tr>
+<tr class="sumrow"><td>Итого с запасом 10 %</td><td></td><td></td><td class="num total">151 zł</td></tr>
+</table>
+<p class="mono" style="margin-top:18px; color:#55616B">Цены условные, для примера.</p>
+</div>
+<div class="col">
+<div class="cell"><p class="ct">Ищет</p><p class="cd">Два-три предложения на позицию, со ссылками.</p></div>
+<div class="spacer"></div>
+<div class="cell"><p class="ct">Сверяет</p><p class="cd">Лента на 12 В — блок на 12 В. Мощность с запасом.</p></div>
+<div class="spacer"></div>
+<div class="cell"><p class="ct">Считает</p><p class="cd">Итог с доставкой, вариант дешевле и вариант надёжнее.</p></div>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 17 / 22</p>
+</section>
+<section id="mount" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">МОНТАЖ</p>
+<h2>Сборка по карте, шаг за шагом</h2>
+<div class="flow">
+<div class="step"><svg data-alt="decorative" style="display:block; margin:0 0 16px" width="180" height="106" viewBox="0 0 180 106"><path d="M 60 8 L 75 29 L 68 29 L 83 53 L 73 53 L 89 81 L 64 81 L 64 92 L 56 92 L 56 81 L 31 81 L 47 53 L 37 53 L 52 29 L 45 29 L 60 8 Z" fill="none" stroke="#1B2730" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M 44 34 L 56 34 M 50 28 L 50 40" stroke="#1B2730" stroke-width="2.5"/><path d="M 64 34 L 76 34 M 70 28 L 70 40" stroke="#1B2730" stroke-width="2.5"/><path d="M 36 70 L 48 70 M 42 64 L 42 76" stroke="#1B2730" stroke-width="2.5"/><path d="M 72 70 L 84 70 M 78 64 L 78 76" stroke="#1B2730" stroke-width="2.5"/></svg><p class="n">01</p><p class="st">Разметка</p><p class="sd">Шаблон на стену, четыре точки под стойки</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><svg data-alt="decorative" style="display:block; margin:0 0 16px" width="180" height="106" viewBox="0 0 180 106"><defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 L 0 12" stroke="#1B2730" stroke-width="2"/></pattern><pattern id="pave" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 0 0 L 26 0 M 0 0 L 0 26" stroke="#1B2730" stroke-width="1"/></pattern><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#C63D22"/><circle cx="11" cy="11" r="1.8" fill="#C63D22"/></pattern><pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M 0 0 L 0 9" stroke="#1B2730" stroke-width="1.2"/></pattern></defs><rect x="96" y="6" width="18" height="88" fill="url(#hatch)" stroke="#1B2730" stroke-width="2"/><rect x="56" y="26" width="40" height="10" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><rect x="56" y="66" width="40" height="10" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 20 31 L 50 31 M 20 71 L 50 71" stroke="#1B2730" stroke-width="1.5" stroke-dasharray="4 4"/></svg><p class="n">02</p><p class="st">Стойки</p><p class="sd">Сверление и установка на 20 мм от стены</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step step-acc"><svg data-alt="decorative" style="display:block; margin:0 0 16px" width="180" height="106" viewBox="0 0 180 106"><path d="M 60 8 L 75 29 L 68 29 L 83 53 L 73 53 L 89 81 L 64 81 L 64 92 L 56 92 L 56 81 L 31 81 L 47 53 L 37 53 L 52 29 L 45 29 L 60 8 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 60 14 L 70 32 L 65 32 L 76 52 L 69 52 L 81 76 L 63 76 L 63 86 L 57 86 L 57 76 L 39 76 L 51 52 L 44 52 L 55 32 L 50 32 L 60 14 Z" fill="none" stroke="#C63D22" stroke-width="3" stroke-dasharray="6 4"/></svg><p class="n">03</p><p class="st">Лента</p><p class="sd">Наклеить по контуру с изнанки</p><p class="chk">СТОП: включить</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><svg data-alt="decorative" style="display:block; margin:0 0 16px" width="180" height="106" viewBox="0 0 180 106"><path d="M 60 8 L 75 29 L 68 29 L 83 53 L 73 53 L 89 81 L 64 81 L 64 92 L 56 92 L 56 81 L 31 81 L 47 53 L 37 53 L 52 29 L 45 29 L 60 8 Z" fill="#FCFBF7" stroke="#1B2730" stroke-width="2"/><path d="M 60 92 L 60 98 L 130 98" fill="none" stroke="#1B2730" stroke-width="2.5"/><rect x="130" y="88" width="30" height="16" fill="#1B2730"/></svg><p class="n">04</p><p class="st">Провод</p><p class="sd">Вывести вниз, спрятать за стойкой</p></div><x-connector class="arr" style="width:26px; height:2px"></x-connector>
+<div class="step"><svg data-alt="decorative" style="display:block; margin:0 0 16px" width="180" height="106" viewBox="0 0 180 106"><path d="M 60 8 L 75 29 L 68 29 L 83 53 L 73 53 L 89 81 L 64 81 L 64 92 L 56 92 L 56 81 L 31 81 L 47 53 L 37 53 L 52 29 L 45 29 L 60 8 Z" fill="none" stroke="#C9C2B2" stroke-width="16" stroke-linejoin="round"/><path d="M 60 8 L 75 29 L 68 29 L 83 53 L 73 53 L 89 81 L 64 81 L 64 92 L 56 92 L 56 81 L 31 81 L 47 53 L 37 53 L 52 29 L 45 29 L 60 8 Z" fill="#1B2730" stroke="#1B2730" stroke-width="2"/></svg><p class="n">05</p><p class="st">Навеска</p><p class="sd">Фанера на стойки, проверка света</p></div>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">После каждого шага — фото. Claude сверяет его с чертежом и говорит, что делать дальше.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 18 / 22</p>
+</section>
+<section id="honest" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ЧЕСТНО</p>
+<h2>Что проверять самой</h2>
+<div class="row3" style="margin-top:48px">
+<div class="cell"><p class="ct">Цены и наличие</p><p class="cd">Открой ссылку перед покупкой: цена могла измениться, товар — закончиться.</p></div>
+<div class="cell cell-acc"><p class="ct">Размеры перед резкой</p><p class="cd">Сверь чертёж рулеткой до того, как резать и сверлить. Это единственное, что не отменить.</p></div>
+<div class="cell"><p class="ct">Фото</p><p class="cd">По снимку видно не всё. Сомневаешься — сними ближе и спроси ещё раз.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="host" style="width:1664px; height:236px">
+<div class="win" style="left:0; top:0; width:820px; height:236px">
+<div class="wbar" style="left:0; top:0; width:814px; height:56px"><p class="mono">Claude спрашивает</p></div>
+<p class="abs" style="left:28px; top:78px; width:760px; font-size:28px; line-height:1.3; color:#1B2730">Создать файл «чертёж-ёлочки.svg» в папке проекта?</p>
+<div class="btn" style="left:28px; top:150px; width:240px; height:60px; background:#1B2730"><p style="color:#F1EEE6">Разрешить</p></div>
+<div class="btn" style="left:288px; top:150px; width:160px; height:60px"><p>Нет</p></div>
+</div>
+<div style="position:absolute; left:900px; top:0; width:764px">
+<p class="ct" style="font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:38px; font-weight:500; margin:0 0 10px; color:#1B2730">Такие вопросы — это нормально</p>
+<p class="txt" style="color:#3F4B55">Claude спрашивает разрешение перед тем, как что-то создать или запустить. Прочитай, что он собирается сделать, и разреши. Нужна новая программа на сервере — он сам отправит просьбу мне в телефон.</p>
+</div>
+</div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 19 / 22</p>
+</section>
+<section id="site" lang="ru" class="alt" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">ВИТРИНА</p>
+<h2>Готовому проекту — страница на belhome.cc</h2>
+<div class="host" style="width:1664px; height:420px; margin-top:40px">
+<div class="win" style="left:0; top:0; width:800px; height:420px">
+<div class="wbar" style="left:0; top:0; width:794px; height:60px; padding:10px 20px"><p class="tag" style="display:inline-block">sad.belhome.cc</p></div>
+<p class="abs" style="left:28px; top:84px; width:700px; font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:44px; font-weight:500; color:#1B2730">Сад: план, ведомость, сезоны</p>
+<div class="blk" style="left:28px; top:176px; width:226px; height:150px; background:#EAE5D8; border:2px solid #C9C2B2; padding:108px 14px 0"><p class="mono" style="color:#55616B">ГЕНПЛАН</p></div><div class="blk" style="left:282px; top:176px; width:226px; height:150px; background:#EAE5D8; border:2px solid #C9C2B2; padding:108px 14px 0"><p class="mono" style="color:#55616B">РАСТЕНИЯ</p></div><div class="blk" style="left:536px; top:176px; width:226px; height:150px; background:#EAE5D8; border:2px solid #C9C2B2; padding:108px 14px 0"><p class="mono" style="color:#55616B">ФОТО</p></div>
+<p class="abs" style="left:28px; top:350px; width:740px; font-size:26px; color:#55616B">Обновляется сама, когда меняется проект.</p>
+</div>
+<p class="label abs" style="left:900px; top:0">КТО ВИДИТ СТРАНИЦУ — РЕШАЕШЬ ТЫ</p>
+<div class="blk" style="left:900px; top:44px; width:764px; height:376px; border:2px dashed #1B2730; background:none"><p class="bn">Все по ссылке · открытая страница</p></div>
+<div class="blk" style="left:940px; top:114px; width:684px; height:286px"><p class="bn">Семья · вход через Google</p></div>
+<div class="blk" style="left:980px; top:184px; width:604px; height:196px; background:#EAE5D8"><p class="bn">Только ты · черновик, пока не готово</p><p class="txt" style="margin-top:14px; color:#3F4B55">С этого начинает любая страница.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Адрес подключаю я. На belhome.cc уже живут «Домовой», «Курсы», «Быстрая печать» и «Dzik czyta» — твоя страница встанет рядом.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 20 / 22</p>
+</section>
+<section id="safe" lang="ru" data-transition="fade">
+<div class="rule"></div>
+<p class="eyebrow">СТРАХОВКА</p>
+<h2>Испортить проект нельзя: любой шаг отменяется</h2>
+<div class="host" style="width:1664px; height:124px; margin-top:44px">
+<svg aria-label="Ось времени: засечка — ежедневная копия; красная стрелка возвращает проект от сегодняшнего дня к любой прошлой копии" style="position:absolute; left:0; top:0" width="1664" height="96" viewBox="0 0 1664 96"><path d="M 0 70 L 1664 70" stroke="#1B2730" stroke-width="2"/><path d="M 0 56 L 0 84" stroke="#1B2730" stroke-width="2"/><path d="M 128 56 L 128 84" stroke="#1B2730" stroke-width="2"/><path d="M 256 56 L 256 84" stroke="#1B2730" stroke-width="2"/><path d="M 384 56 L 384 84" stroke="#1B2730" stroke-width="2"/><path d="M 512 56 L 512 84" stroke="#1B2730" stroke-width="2"/><path d="M 640 56 L 640 84" stroke="#1B2730" stroke-width="2"/><path d="M 768 56 L 768 84" stroke="#1B2730" stroke-width="2"/><path d="M 896 56 L 896 84" stroke="#1B2730" stroke-width="2"/><path d="M 1024 56 L 1024 84" stroke="#1B2730" stroke-width="2"/><path d="M 1152 56 L 1152 84" stroke="#1B2730" stroke-width="2"/><path d="M 1280 56 L 1280 84" stroke="#1B2730" stroke-width="2"/><path d="M 1408 56 L 1408 84" stroke="#1B2730" stroke-width="2"/><path d="M 1536 56 L 1536 84" stroke="#1B2730" stroke-width="2"/><path d="M 1664 56 L 1664 84" stroke="#1B2730" stroke-width="4"/><path d="M 1656 54 C 1600 0 1080 0 1030 52" fill="none" stroke="#C63D22" stroke-width="4"/><path d="M 1024 60 L 1030 36 L 1046 54 Z" fill="#C63D22"/></svg>
+<p class="dl" style="left:0; top:94px">КАЖДАЯ ЗАСЕЧКА — КОПИЯ ЗА ДЕНЬ</p>
+<p class="dl" style="left:1556px; top:94px">СЕГОДНЯ</p>
+<p class="dl-acc" style="left:1180px; top:-22px">ВЕРНУТЬСЯ НАЗАД</p>
+</div>
+<div class="row3" style="margin-top:44px">
+<div class="cell"><p class="big" style="font-size:88px">Каждый день</p><p class="ct">Копия всей папки</p><p class="cd">Сохраняется сама. Вторая копия хранится вне дома.</p></div>
+<div class="cell"><p class="big" style="font-size:88px">Любая версия</p><p class="ct">Возвращается по просьбе</p><p class="cd">Не понравилось — проект откатывается к вчерашнему или прошлогоднему виду.</p></div>
+<div class="cell"><p class="big" style="font-size:88px">Один вход</p><p class="ct">Я его уже настроил</p><p class="cd">Твои проекты отделены от моих: задеть мои нельзя.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="banner" style="margin-top:0"><p class="bt">Не отменить только сделанное руками: разрезанную фанеру, просверленную стену. Поэтому размеры сверяем до резки.</p></div>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 21 / 22</p>
+</section>
+<section id="start" lang="ru" class="dark" data-transition="fade">
+<div class="rule"></div>
+<div style="position:absolute; left:1250px; top:150px; width:560px; height:760px"><svg data-alt="decorative" style="position:absolute; left:0; top:0" width="560" height="760" viewBox="0 0 560 760"><path d="M 0 0 L 0 760" stroke="#2C3A45" stroke-width="1"/><path d="M 80 0 L 80 760" stroke="#2C3A45" stroke-width="1"/><path d="M 160 0 L 160 760" stroke="#2C3A45" stroke-width="1"/><path d="M 240 0 L 240 760" stroke="#2C3A45" stroke-width="1"/><path d="M 320 0 L 320 760" stroke="#2C3A45" stroke-width="1"/><path d="M 400 0 L 400 760" stroke="#2C3A45" stroke-width="1"/><path d="M 480 0 L 480 760" stroke="#2C3A45" stroke-width="1"/><path d="M 560 0 L 560 760" stroke="#2C3A45" stroke-width="1"/><path d="M 0 20 L 560 20" stroke="#2C3A45" stroke-width="1"/><path d="M 0 100 L 560 100" stroke="#2C3A45" stroke-width="1"/><path d="M 0 180 L 560 180" stroke="#2C3A45" stroke-width="1"/><path d="M 0 260 L 560 260" stroke="#2C3A45" stroke-width="1"/><path d="M 0 340 L 560 340" stroke="#2C3A45" stroke-width="1"/><path d="M 0 420 L 560 420" stroke="#2C3A45" stroke-width="1"/><path d="M 0 500 L 560 500" stroke="#2C3A45" stroke-width="1"/><path d="M 0 580 L 560 580" stroke="#2C3A45" stroke-width="1"/><path d="M 0 660 L 560 660" stroke="#2C3A45" stroke-width="1"/><path d="M 0 740 L 560 740" stroke="#2C3A45" stroke-width="1"/><path d="M 280 50 L 393 212 L 339 212 L 458 396 L 377 396 L 507 612 L 312 612 L 312 698 L 248 698 L 248 612 L 53 612 L 183 396 L 102 396 L 221 212 L 167 212 L 280 50 Z" fill="none" stroke="#F1EEE6" stroke-width="4" stroke-linejoin="round"/><path d="M 280 84 L 362 229 L 323 229 L 408 393 L 350 393 L 443 587 L 303 587 L 303 664 L 257 664 L 257 587 L 117 587 L 210 393 L 152 393 L 237 229 L 198 229 L 280 84 Z" fill="none" stroke="#FF8A66" stroke-width="3" stroke-dasharray="14 9" stroke-linejoin="round"/></svg></div>
+<p class="thesis-kicker">ПЕРВЫЙ ВЕЧЕР</p>
+<p class="thesis" style="font-size:104px; width:1060px">Открой окно и&nbsp;напиши одну строку</p>
+<div class="phrase" style="margin-top:44px; width:1060px; background:#24323C; border:4px solid #FF8A66"><p class="mono" style="font-size:36px; color:#F1EEE6">Новый проект: ёлочка из фанеры с подсветкой</p></div>
+<div style="margin-top:40px; width:1060px">
+<p class="steps-d">1  Открой VS Code на своём компьютере</p>
+<p class="steps-d">2  Кнопка в левом нижнем углу окна → ftm</p>
+<p class="steps-d">3  Значок Claude → строка внизу панели</p>
+</div>
+<p class="thesis-sub" style="margin-top:32px; font-size:30px; width:1060px">Не открылось — зови меня. Это не ты сломала.</p>
+<p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
+<p class="foot-r">ЛИСТ 22 / 22</p>
+</section>
+</div><div id="nav"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="full" type="button">Во весь экран</button></div><script>
+document.querySelectorAll('x-connector').forEach(function(c){
+  var cs=getComputedStyle(c), col=cs.color, sw=parseFloat(cs.borderTopWidth)||2, dash=cs.borderTopStyle=='dashed'?' stroke-dasharray="12 9"':'';
+  var ns='http://www.w3.org/2000/svg', a=function(n){return c.getAttribute(n)};
+  if(a('x1')===null){ var w=c.offsetWidth; c.innerHTML='<svg width="'+w+'" height="14" style="display:block;margin-top:-7px"><path d="M0 7 L'+(w-8)+' 7" stroke="'+col+'" stroke-width="'+sw+'" fill="none"/><path d="M'+w+' 7 L'+(w-10)+' 2 L'+(w-10)+' 12 Z" fill="'+col+'"/></svg>'; c.style.border='none'; return; }
+  var x1=+a('x1'),y1=+a('y1'),x2=+a('x2'),y2=+a('y2'),r=a('route')||'straight',pts=[[x1,y1]];
+  if(r=='hv')pts.push([x2,y1]); else if(r=='vh')pts.push([x1,y2]); else if(r=='elbow'){var mx=(x1+x2)/2;pts.push([mx,y1]);pts.push([mx,y2]);}
+  pts.push([x2,y2]);
+  var d='M'+pts.map(function(p){return p[0]+' '+p[1]}).join(' L'), n=pts.length, p=pts[n-2], q=pts[n-1], ang=Math.atan2(q[1]-p[1],q[0]-p[0]), h=sw*4+4;
+  var head=(a('head')=='none')?'':'<path d="M'+q[0]+' '+q[1]+' L'+(q[0]-h*Math.cos(ang-0.4))+' '+(q[1]-h*Math.sin(ang-0.4))+' L'+(q[0]-h*Math.cos(ang+0.4))+' '+(q[1]-h*Math.sin(ang+0.4))+' Z" fill="'+col+'"/>';
+  var s=document.createElement('div'); s.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:visible';
+  s.innerHTML='<svg style="position:absolute;left:0;top:0;overflow:visible" width="10" height="10"><path d="'+d+'" stroke="'+col+'" stroke-width="'+sw+'" fill="none"'+dash+'/>'+head+'</svg>';
+  c.parentNode.insertBefore(s,c); c.style.display='none';
+});
+</script><script>
+(function(){
+  var st=document.getElementById('stage'), S=[].slice.call(st.children), n=S.length, i=0, cnt=document.getElementById('cnt'), nav=document.getElementById('nav'), t;
+  function fit(){ var k=Math.min(innerWidth/1920, innerHeight/1080); st.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')'; }
+  function go(k){ i=Math.max(0,Math.min(n-1,k)); S.forEach(function(s,j){ s.classList.toggle('on', j===i); }); cnt.textContent=(i+1)+' / '+n; history.replaceState(null,'','#'+(i+1)); }
+  function flash(){ nav.classList.add('show'); clearTimeout(t); t=setTimeout(function(){ nav.classList.remove('show'); }, 2500); }
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', function(e){
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){ go(i+1); e.preventDefault(); }
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){ go(i-1); e.preventDefault(); }
+    else if(e.key==='Home') go(0); else if(e.key==='End') go(n-1);
+  });
+  st.addEventListener('click', function(e){ go(e.clientX > innerWidth*0.35 ? i+1 : i-1); flash(); });
+  var x0=null; addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
+  addEventListener('touchend', function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40){ go(dx<0 ? i+1 : i-1); flash(); } }, {passive:true});
+  document.getElementById('prev').onclick=function(){ go(i-1); }; document.getElementById('next').onclick=function(){ go(i+1); };
+  document.getElementById('full').onclick=function(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
+  go((parseInt(location.hash.slice(1),10)||1)-1); flash();
+})();
+</script></body></html>
