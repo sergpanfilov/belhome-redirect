@@ -1,21 +1,24 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Мастерская идей</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"><style>* { margin: 0 }
 html, body { height: 100%; background: #10181E; overflow: hidden }
 body { font: 32px/1.2 sans-serif }
-#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0 }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; cursor: pointer }
 #stage > section { position: absolute; left: 0; top: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; visibility: hidden }
 #stage > section.on { visibility: visible }
 p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
 table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
 th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
 x-shape, x-icon, x-connector { display: block }
-#nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 10px; padding: 10px; font: 15px/1 Inter, Arial, sans-serif; opacity: .0; transition: opacity .25s }
-body:hover #nav, #nav.show { opacity: 1 }
-#nav button { font: inherit; color: #F1EEE6; background: #1B2730; border: 1px solid #55616B; padding: 9px 16px; cursor: pointer }
-#nav span { color: #A9B6BF; padding: 10px 6px; min-width: 64px; text-align: center }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; box-sizing: border-box; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 8px; font: 15px/1 Inter, Arial, sans-serif; background: #10181E; border-top: 1px solid #2C3A45 }
+#nav button { font: inherit; color: #F1EEE6; background: #1B2730; border: 1px solid #55616B; height: 36px; padding: 0 16px; cursor: pointer; white-space: nowrap }
+#nav span { color: #A9B6BF; min-width: 60px; text-align: center; white-space: nowrap }
+#nav #turn { display: none; color: #FF8A66; min-width: 0 }
+body.rot #nav #turn { display: inline }
+@media (max-width: 620px) { #nav .lbl { display: none } #nav button { padding: 0 22px; font-size: 20px } #nav #full { display: none } }
 @media print {
   @page { size: 1920px 1080px; margin: 0 }
   html, body { height: auto; overflow: visible; background: none }
   #stage { position: static; transform: none !important; width: auto; height: auto }
+  body { font-size: 32px }
   #stage > section { position: relative; visibility: visible; page-break-after: always; break-after: page }
   #nav { display: none }
 }
@@ -542,7 +545,7 @@ h3 { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:40px; fo
 <p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
 <p class="foot-r">ЛИСТ 22 / 22</p>
 </section>
-</div><div id="nav"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="full" type="button">Во весь экран</button></div><script>
+</div><div id="nav"><button id="prev" type="button" aria-label="Назад">←<span class="lbl" style="color:inherit;min-width:0"> Назад</span></button><span id="cnt"></span><button id="next" type="button" aria-label="Дальше"><span class="lbl" style="color:inherit;min-width:0">Дальше </span>→</button><button id="full" type="button"><span class="lbl" style="color:inherit;min-width:0">Во весь экран</span></button><span id="turn">поверни набок</span></div><script>
 document.querySelectorAll('x-connector').forEach(function(c){
   var cs=getComputedStyle(c), col=cs.color, sw=parseFloat(cs.borderTopWidth)||2, dash=cs.borderTopStyle=='dashed'?' stroke-dasharray="12 9"':'';
   var ns='http://www.w3.org/2000/svg', a=function(n){return c.getAttribute(n)};
@@ -558,21 +561,27 @@ document.querySelectorAll('x-connector').forEach(function(c){
 });
 </script><script>
 (function(){
-  var st=document.getElementById('stage'), S=[].slice.call(st.children), n=S.length, i=0, cnt=document.getElementById('cnt'), nav=document.getElementById('nav'), t;
-  function fit(){ var k=Math.min(innerWidth/1920, innerHeight/1080); st.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')'; }
+  var st=document.getElementById('stage'), S=[].slice.call(st.children), n=S.length, i=0, cnt=document.getElementById('cnt'), BAR=48, rot=false;
+  function fit(){
+    var w=innerWidth, h=innerHeight-BAR; rot = w < h && w < 700; document.body.classList.toggle('rot', rot);
+    if(rot){ var k=Math.min(h/1920, w/1080); st.style.transform='translate('+((w+1080*k)/2)+'px,'+((h-1920*k)/2)+'px) rotate(90deg) scale('+k+')'; }
+    else { var k=Math.min(w/1920, h/1080); st.style.transform='translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')'; }
+  }
   function go(k){ i=Math.max(0,Math.min(n-1,k)); S.forEach(function(s,j){ s.classList.toggle('on', j===i); }); cnt.textContent=(i+1)+' / '+n; history.replaceState(null,'','#'+(i+1)); }
-  function flash(){ nav.classList.add('show'); clearTimeout(t); t=setTimeout(function(){ nav.classList.remove('show'); }, 2500); }
-  addEventListener('resize', fit); fit();
+  addEventListener('resize', fit); addEventListener('orientationchange', function(){ setTimeout(fit, 200); }); fit();
   addEventListener('keydown', function(e){
     if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){ go(i+1); e.preventDefault(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){ go(i-1); e.preventDefault(); }
     else if(e.key==='Home') go(0); else if(e.key==='End') go(n-1);
   });
-  st.addEventListener('click', function(e){ go(e.clientX > innerWidth*0.35 ? i+1 : i-1); flash(); });
-  var x0=null; addEventListener('touchstart', function(e){ x0=e.touches[0].clientX; }, {passive:true});
-  addEventListener('touchend', function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40){ go(dx<0 ? i+1 : i-1); flash(); } }, {passive:true});
+  var moved=false;
+  st.addEventListener('click', function(e){ if(moved){ moved=false; return; } var f = rot ? e.clientY/(innerHeight-BAR) : e.clientX/innerWidth; go(f > 0.35 ? i+1 : i-1); });
+  var p0=null; addEventListener('touchstart', function(e){ p0=[e.touches[0].clientX, e.touches[0].clientY]; moved=false; }, {passive:true});
+  addEventListener('touchend', function(e){ if(!p0) return; var t=e.changedTouches[0], d = rot ? t.clientY-p0[1] : t.clientX-p0[0]; p0=null; if(Math.abs(d)>40){ moved=true; go(d<0 ? i+1 : i-1); setTimeout(function(){ moved=false; }, 400); } }, {passive:true});
   document.getElementById('prev').onclick=function(){ go(i-1); }; document.getElementById('next').onclick=function(){ go(i+1); };
-  document.getElementById('full').onclick=function(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
-  go((parseInt(location.hash.slice(1),10)||1)-1); flash();
+  var full=document.getElementById('full'), de=document.documentElement;
+  if(!de.requestFullscreen) full.style.display='none';
+  full.onclick=function(){ document.fullscreenElement ? document.exitFullscreen() : de.requestFullscreen(); };
+  go((parseInt(location.hash.slice(1),10)||1)-1);
 })();
 </script></body></html>
