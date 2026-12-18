@@ -1,5 +1,7 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Мастерская идей</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"><style>* { margin: 0 }
-html, body { height: 100%; background: #10181E; overflow: hidden }
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Мастерская идей</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"><style>* { margin: 0 }
+html, body { height: 100%; background: #10181E; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+body { position: fixed; left: 0; top: 0; right: 0; bottom: 0 }
+#app { position: fixed; left: 0; top: 0; transform-origin: 0 0; overflow: hidden }
 body { font: 32px/1.2 sans-serif }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; cursor: pointer }
 #stage > section { position: absolute; left: 0; top: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; visibility: hidden }
@@ -8,15 +10,17 @@ p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
 table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
 th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
 x-shape, x-icon, x-connector { display: block }
-#nav { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; box-sizing: border-box; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 8px; font: 15px/1 Inter, Arial, sans-serif; background: #10181E; border-top: 1px solid #2C3A45 }
-#nav button { font: inherit; color: #F1EEE6; background: #1B2730; border: 1px solid #55616B; height: 36px; padding: 0 16px; cursor: pointer; white-space: nowrap }
+#nav { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; box-sizing: border-box; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 8px; font: 15px/1 Inter, Arial, sans-serif; background: #10181E; border-top: 1px solid #2C3A45 }
+#nav button { font: inherit; color: #F1EEE6; background: #1B2730; border: 1px solid #55616B; height: 34px; padding: 0 22px; cursor: pointer; white-space: nowrap; touch-action: manipulation }
 #nav span { color: #A9B6BF; min-width: 60px; text-align: center; white-space: nowrap }
-#nav #turn { display: none; color: #FF8A66; min-width: 0 }
-body.rot #nav #turn { display: inline }
-@media (max-width: 620px) { #nav .lbl { display: none } #nav button { padding: 0 22px; font-size: 20px } #nav #full { display: none } }
+body.phone #nav #full, body.phone #nav .lbl { display: none }
+body.phone #nav { left: auto; top: 0; width: 56px; height: auto; flex-direction: column; gap: 14px; padding: 0; border-top: 0; border-left: 1px solid #2C3A45 }
+body.phone #nav button { width: 44px; height: 64px; padding: 0; font-size: 22px }
+body.phone #nav span#cnt { min-width: 0; font-size: 12px }
 @media print {
   @page { size: 1920px 1080px; margin: 0 }
   html, body { height: auto; overflow: visible; background: none }
+  body, #app { position: static; width: auto !important; height: auto !important; transform: none !important; overflow: visible }
   #stage { position: static; transform: none !important; width: auto; height: auto }
   body { font-size: 32px }
   #stage > section { position: relative; visibility: visible; page-break-after: always; break-after: page }
@@ -133,7 +137,7 @@ h3 { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:40px; fo
 .calc { box-sizing:border-box; border:2px solid #1B2730; background:#FCFBF7; padding:16px 22px; margin-top:22px; }
 .calc .mono { font-size:26px; line-height:1.5; }
 .alt { background:#EAE5D8; }
-</style></head><body><div id="stage"><section id="cover" lang="ru" class="dark" data-transition="fade">
+</style></head><body><div id="app"><div id="stage"><section id="cover" lang="ru" class="dark" data-transition="fade">
 <div class="rule"></div>
 <div style="position:absolute; left:1100px; top:120px; width:720px; height:820px"><svg data-alt="decorative" style="position:absolute; left:0; top:0" width="720" height="820" viewBox="0 0 720 820"><path d="M 60 0 L 60 820" stroke="#2C3A45" stroke-width="1"/><path d="M 140 0 L 140 820" stroke="#2C3A45" stroke-width="1"/><path d="M 220 0 L 220 820" stroke="#2C3A45" stroke-width="1"/><path d="M 300 0 L 300 820" stroke="#2C3A45" stroke-width="1"/><path d="M 380 0 L 380 820" stroke="#2C3A45" stroke-width="1"/><path d="M 460 0 L 460 820" stroke="#2C3A45" stroke-width="1"/><path d="M 540 0 L 540 820" stroke="#2C3A45" stroke-width="1"/><path d="M 620 0 L 620 820" stroke="#2C3A45" stroke-width="1"/><path d="M 700 0 L 700 820" stroke="#2C3A45" stroke-width="1"/><path d="M 0 40 L 720 40" stroke="#2C3A45" stroke-width="1"/><path d="M 0 116 L 720 116" stroke="#2C3A45" stroke-width="1"/><path d="M 0 192 L 720 192" stroke="#2C3A45" stroke-width="1"/><path d="M 0 268 L 720 268" stroke="#2C3A45" stroke-width="1"/><path d="M 0 344 L 720 344" stroke="#2C3A45" stroke-width="1"/><path d="M 0 420 L 720 420" stroke="#2C3A45" stroke-width="1"/><path d="M 0 496 L 720 496" stroke="#2C3A45" stroke-width="1"/><path d="M 0 572 L 720 572" stroke="#2C3A45" stroke-width="1"/><path d="M 0 648 L 720 648" stroke="#2C3A45" stroke-width="1"/><path d="M 0 724 L 720 724" stroke="#2C3A45" stroke-width="1"/><path d="M 0 800 L 720 800" stroke="#2C3A45" stroke-width="1"/><rect x="100" y="120" width="520" height="360" fill="none" stroke="#F1EEE6" stroke-width="10"/><path d="M 320 120 L 320 300 M 100 300 L 240 300 M 300 300 L 480 300 M 480 300 L 480 360 M 480 430 L 480 480" stroke="#F1EEE6" stroke-width="5" fill="none"/><path d="M 320 230 A 70 70 0 0 1 390 300 M 240 300 A 60 60 0 0 0 300 360" stroke="#FF8A66" stroke-width="2" fill="none"/><path d="M 100 70 L 620 70 M 100 58 L 100 82 M 620 58 L 620 82 M 320 58 L 320 82" stroke="#FF8A66" stroke-width="2" fill="none"/><path d="M 210 560 L 248 614 L 230 614 L 269 675 L 242 675 L 286 747 L 221 747 L 221 776 L 199 776 L 199 747 L 134 747 L 178 675 L 151 675 L 190 614 L 172 614 L 210 560 Z" fill="none" stroke="#F1EEE6" stroke-width="3" stroke-linejoin="round"/><path d="M 210 572 L 237 620 L 224 620 L 253 674 L 233 674 L 264 738 L 218 738 L 218 764 L 202 764 L 202 738 L 156 738 L 187 674 L 167 674 L 196 620 L 183 620 L 210 572 Z" fill="none" stroke="#FF8A66" stroke-width="2" stroke-dasharray="8 6" stroke-linejoin="round"/><rect x="400" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="400" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="400" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="593" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="427" y="728" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="427" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="620" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="454" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="701" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="454" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="454" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="481" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="481" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="508" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="508" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="620" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="701" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="535" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="535" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="566" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="593" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="562" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="647" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="674" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="562" y="728" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="562" y="755" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="566" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="593" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="620" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="647" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="674" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/><rect x="589" y="701" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="728" width="27" height="27" fill="none" stroke="#55636E" stroke-width="1"/><rect x="589" y="755" width="27" height="27" fill="#F1EEE6" stroke="#55636E" stroke-width="1"/></svg></div>
 <p class="thesis-kicker">ДЛЯ НАТАЛЬИ · ОТ СЕРЖА</p>
@@ -545,7 +549,7 @@ h3 { font-family:'Oswald', 'Arial Narrow', Arial, sans-serif; font-size:40px; fo
 <p class="foot-l">МАСТЕРСКАЯ ИДЕЙ</p>
 <p class="foot-r">ЛИСТ 22 / 22</p>
 </section>
-</div><div id="nav"><button id="prev" type="button" aria-label="Назад">←<span class="lbl" style="color:inherit;min-width:0"> Назад</span></button><span id="cnt"></span><button id="next" type="button" aria-label="Дальше"><span class="lbl" style="color:inherit;min-width:0">Дальше </span>→</button><button id="full" type="button"><span class="lbl" style="color:inherit;min-width:0">Во весь экран</span></button><span id="turn">поверни набок</span></div><script>
+</div><div id="nav"><button id="prev" type="button" aria-label="Назад">←<span class="lbl" style="color:inherit;min-width:0"> Назад</span></button><span id="cnt"></span><button id="next" type="button" aria-label="Дальше"><span class="lbl" style="color:inherit;min-width:0">Дальше </span>→</button><button id="full" type="button"><span class="lbl" style="color:inherit;min-width:0">Во весь экран</span></button></div></div><script>
 document.querySelectorAll('x-connector').forEach(function(c){
   var cs=getComputedStyle(c), col=cs.color, sw=parseFloat(cs.borderTopWidth)||2, dash=cs.borderTopStyle=='dashed'?' stroke-dasharray="12 9"':'';
   var ns='http://www.w3.org/2000/svg', a=function(n){return c.getAttribute(n)};
@@ -561,25 +565,47 @@ document.querySelectorAll('x-connector').forEach(function(c){
 });
 </script><script>
 (function(){
-  var st=document.getElementById('stage'), S=[].slice.call(st.children), n=S.length, i=0, cnt=document.getElementById('cnt'), BAR=48, rot=false;
+  var app=document.getElementById('app'), st=document.getElementById('stage'), S=[].slice.call(st.children), n=S.length, i=0, cnt=document.getElementById('cnt'), BAR=44, rot=false;
+  var phone = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 620; if(phone) document.body.classList.add('phone');
   function fit(){
-    var w=innerWidth, h=innerHeight-BAR; rot = w < h && w < 700; document.body.classList.toggle('rot', rot);
-    if(rot){ var k=Math.min(h/1920, w/1080); st.style.transform='translate('+((w+1080*k)/2)+'px,'+((h-1920*k)/2)+'px) rotate(90deg) scale('+k+')'; }
-    else { var k=Math.min(w/1920, h/1080); st.style.transform='translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')'; }
+    var W=innerWidth, H=innerHeight, L=W, T=H; rot = phone && W < H;
+    if(rot){ L=H; T=W; app.style.transform='translate('+W+'px,0) rotate(90deg)'; } else app.style.transform='none';
+    app.style.width=L+'px'; app.style.height=T+'px';
+    var bx = phone ? 56 : 0, by = phone ? 0 : BAR;
+    var k=Math.min((L-bx)/1920, (T-by)/1080); st.style.transform='translate('+((L-bx-1920*k)/2)+'px,'+((T-by-1080*k)/2)+'px) scale('+k+')';
+    scrollTo(0,0);
   }
   function go(k){ i=Math.max(0,Math.min(n-1,k)); S.forEach(function(s,j){ s.classList.toggle('on', j===i); }); cnt.textContent=(i+1)+' / '+n; history.replaceState(null,'','#'+(i+1)); }
-  addEventListener('resize', fit); addEventListener('orientationchange', function(){ setTimeout(fit, 200); }); fit();
+  addEventListener('resize', fit); addEventListener('orientationchange', function(){ setTimeout(fit, 250); });
+  if(window.visualViewport) visualViewport.addEventListener('resize', fit);
+  fit();
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, {passive:false}); });
+  document.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+  document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+  document.addEventListener('wheel', function(e){ if(e.ctrlKey) e.preventDefault(); }, {passive:false});
   addEventListener('keydown', function(e){
     if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){ go(i+1); e.preventDefault(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){ go(i-1); e.preventDefault(); }
     else if(e.key==='Home') go(0); else if(e.key==='End') go(n-1);
   });
-  var moved=false;
-  st.addEventListener('click', function(e){ if(moved){ moved=false; return; } var f = rot ? e.clientY/(innerHeight-BAR) : e.clientX/innerWidth; go(f > 0.35 ? i+1 : i-1); });
-  var p0=null; addEventListener('touchstart', function(e){ p0=[e.touches[0].clientX, e.touches[0].clientY]; moved=false; }, {passive:true});
-  addEventListener('touchend', function(e){ if(!p0) return; var t=e.changedTouches[0], d = rot ? t.clientY-p0[1] : t.clientX-p0[0]; p0=null; if(Math.abs(d)>40){ moved=true; go(d<0 ? i+1 : i-1); setTimeout(function(){ moved=false; }, 400); } }, {passive:true});
+  var de=document.documentElement, asked=false;
+  function landscape(){
+    if(asked || !phone || !de.requestFullscreen) return false; asked=true;
+    try { de.requestFullscreen().then(function(){ if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); setTimeout(fit, 300); }).catch(function(){}); } catch(e){}
+    return true;
+  }
+  var p0=null, swiped=false;
+  st.addEventListener('touchstart', function(e){ if(e.touches.length>1){ p0=null; return; } p0=[e.touches[0].clientX, e.touches[0].clientY]; swiped=false; }, {passive:true});
+  st.addEventListener('touchend', function(e){
+    if(!p0) return; var t=e.changedTouches[0], d = rot ? t.clientY-p0[1] : t.clientX-p0[0]; p0=null;
+    if(Math.abs(d)>40){ swiped=true; landscape(); go(d<0 ? i+1 : i-1); setTimeout(function(){ swiped=false; }, 500); }
+  }, {passive:true});
+  st.addEventListener('click', function(e){
+    if(swiped) return; if(landscape()) return;
+    var f = rot ? e.clientY/innerHeight : e.clientX/innerWidth; go(f > 0.35 ? i+1 : i-1);
+  });
   document.getElementById('prev').onclick=function(){ go(i-1); }; document.getElementById('next').onclick=function(){ go(i+1); };
-  var full=document.getElementById('full'), de=document.documentElement;
+  var full=document.getElementById('full');
   if(!de.requestFullscreen) full.style.display='none';
   full.onclick=function(){ document.fullscreenElement ? document.exitFullscreen() : de.requestFullscreen(); };
   go((parseInt(location.hash.slice(1),10)||1)-1);
